@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <template id="report_affiliate_label">
+        <t t-call="web.html_container">
+            <t t-set="label_items" t-value="[]"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="range(copies)" t-as="i">
+                    <t t-set="label_items" t-value="label_items + [o]"/>
+                </t>
+            </t>
+            <t t-set="label_rows" t-value="[label_items[i:i + columns] for i in range(0, len(label_items), columns)]"/>
+            <div class="page">
+                <style>
+                    * { box-sizing: border-box; }
+                    .aff-lbl-table { width: 100%; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+                    .aff-lbl-cell { vertical-align: top; padding: 0; }
+                    .aff-lbl-card {
+                    border: 1px solid #dfe3e8;
+                    border-radius: 14px;
+                    font-family: 'Helvetica Neue', Arial, sans-serif;
+                    background: #ffffff;
+                    overflow: hidden;
+                    }
+                    .aff-lbl-header-table { width: 100%; border-collapse: collapse; background-color: #1a3d7c; }
+                    .aff-lbl-header-table td {
+                    background-color: #1a3d7c;
+                    padding: 8px 10px 7px 10px;
+                    text-align: center;
+                    }
+                    .aff-lbl-name {
+                    color: #ffffff;
+                    font-size: 10px;
+                    font-weight: bold;
+                    letter-spacing: 0.2px;
+                    margin: 0 0 4px 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    }
+                    .aff-lbl-badge {
+                    display: inline-block;
+                    padding: 1px 7px;
+                    font-size: 10px;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    background-color: #3a5fa0;
+                    border: 1px solid #7ea0d8;
+                    border-radius: 8px;
+                    white-space: nowrap;
+                    }
+                    .aff-lbl-details-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 0;
+                    }
+                    .aff-lbl-details-table td {
+                    padding: 3px 10px;
+                    border-bottom: 1px solid #eef0f3;
+                    font-size: 10px;
+                    }
+                    .aff-lbl-details-table tr:last-child td { border-bottom: none; }
+                    .aff-lbl-label {
+                    color: #8a8f98;
+                    text-transform: uppercase;
+                    letter-spacing: 0.3px;
+                    font-size: 10px;
+                    font-weight: bold;
+                    text-align: left;
+                    width: 40%;
+                    }
+                    .aff-lbl-value {
+                    color: #1c1f26;
+                    font-weight: bold;
+                    text-align: right;
+                    word-break: break-word;
+                    font-size: 10px;
+                    }
+                    .aff-lbl-barcode { text-align: center; padding: 6px 10px 8px 10px; }
+                    .aff-lbl-barcode img { width: 100%; max-width: 210px; height: auto; display: block; margin: 0 auto; }
+                    .aff-lbl-footer {
+                    background-color: #f7f9fc;
+                    text-align: center;
+                    padding: 3px;
+                    font-size: 10px;
+                    color: #9aa1ab;
+                    letter-spacing: 0.3px;
+                    }
+                </style>
+                <table class="aff-lbl-table">
+                    <t t-foreach="label_rows" t-as="row">
+                        <tr>
+                            <t t-foreach="row" t-as="lbl">
+                                <td class="aff-lbl-cell">
+                                    <div class="aff-lbl-card">
+                                        <table class="aff-lbl-header-table">
+                                            <tr>
+                                                <td>
+                                                    <div class="aff-lbl-name">
+                                                        <t t-esc="lbl.name"/>
+                                                    </div>
+                                                    <span class="aff-lbl-badge">
+                                                        <t t-esc="dict(lbl._fields['affiliate_type'].selection).get(lbl.affiliate_type, lbl.affiliate_type)"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <div class="aff-lbl-barcode" t-if="lbl.referral_code">
+                                            <img t-if="lbl.barcode_image" t-att-src="'data:image/png;base64,%s' % (lbl.barcode_image.decode('utf-8') if isinstance(lbl.barcode_image, bytes) else lbl.barcode_image)" style="width:210px;height:auto;"/>
+                                        </div>
+                                        <table class="aff-lbl-details-table">
+                                            <tr>
+                                                <td class="aff-lbl-label">Phone</td>
+                                                <td class="aff-lbl-value">
+                                                    <t t-esc="lbl.phone or '-'"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="aff-lbl-label">Email</td>
+                                                <td class="aff-lbl-value">
+                                                    <t t-esc="lbl.email or '-'"/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="show_price">
+                                                <td class="aff-lbl-label">Balance</td>
+                                                <td class="aff-lbl-value">
+                                                    <t t-esc="'%s %.2f' % (lbl.currency_id.symbol or '', lbl.wallet_balance)"/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="extra_content == 'ref'">
+                                                <td class="aff-lbl-label">Ref</td>
+                                                <td class="aff-lbl-value">
+                                                    <t t-esc="lbl.referral_code or '-'"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <div class="aff-lbl-footer">AFFILIATE LABEL</div>
+                                    </div>
+                                </td>
+                            </t>
+
+                            <t t-if="len(row) &lt; columns">
+                                <t t-foreach="range(columns - len(row))" t-as="pad">
+                                    <td class="aff-lbl-cell"/>
+                                </t>
+                            </t>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data noupdate="1">
+        <record id="seq_pos_affiliate_commission" model="ir.sequence">
+            <field name="name">POS Affiliate Commission</field>
+            <field name="code">pos.affiliate.commission</field>
+            <field name="prefix">COMM/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

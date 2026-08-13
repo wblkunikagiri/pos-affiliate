@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- White YouTube shape -->
+  <rect x="36" y="96" width="440" height="320" rx="85" ry="85" fill="#FFFFFF"/>
+  
+  <!-- Blue play button -->
+  <path d="M220 175 L345 256 L220 337 Z" fill="#163266"/>
+</svg>

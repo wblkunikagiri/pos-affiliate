@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <template id="report_affiliate_qr_2x7">
+
+        <t t-call="web.html_container">
+
+            <!-- Build copies -->
+            <t t-set="label_items" t-value="[]"/>
+
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="range(copies)" t-as="i">
+                    <t t-set="label_items" t-value="label_items + [o]"/>
+                </t>
+            </t>
+
+            <t t-set="columns" t-value="2"/>
+
+            <t t-set="rows"
+               t-value="[label_items[i:i+columns] for i in range(0, len(label_items), columns)]"/>
+
+            <div class="page">
+
+                <table style="
+                    width:100%;
+                    border-collapse:separate;
+                    border-spacing:2mm;
+                    table-layout:fixed;">
+
+                    <t t-foreach="rows" t-as="row">
+                        <tr>
+                            <t t-foreach="row" t-as="lbl">
+                                <td style="width:50%;vertical-align:top;">
+                                    <t t-call="wbl_pos_affiliate.affiliate_qr_content"/>
+                                </td>
+                            </t>
+                            <t t-if="len(row) &lt; columns">
+                                <td style="width:50%;"></td>
+                            </t>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

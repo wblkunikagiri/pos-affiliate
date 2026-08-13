@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_pos_affiliate_wallet_search" model="ir.ui.view">
+        <field name="name">pos.affiliate.wallet.search</field>
+        <field name="model">pos.affiliate.wallet</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="affiliate_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_pos_affiliate_wallet_list" model="ir.ui.view">
+        <field name="name">pos.affiliate.wallet.list</field>
+        <field name="model">pos.affiliate.wallet</field>
+        <field name="arch" type="xml">
+            <list string="Affiliate Wallets" class="wbl_premium_list">
+                <field name="affiliate_id"/>
+                <field name="total_credit" widget="monetary" decoration-success="total_credit > 0"/>
+                <field name="total_debit" widget="monetary" decoration-danger="total_debit > 0"/>
+                <field name="current_balance" widget="monetary" decoration-info="1"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_pos_affiliate_wallet_form" model="ir.ui.view">
+        <field name="name">pos.affiliate.wallet.form</field>
+        <field name="model">pos.affiliate.wallet</field>
+        <field name="arch" type="xml">
+            <form string="Affiliate Wallet" class="wbl_premium_form">
+                <sheet class="wbl_premium_sheet">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_commissions" type="object" class="oe_stat_button" icon="fa-percent">
+                            <field name="commission_count" widget="statinfo" string="Commissions"/>
+                        </button>
+                    </div>
+                    <!-- Top Profile Dashboard -->
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <div class="wbl-profile-titles">
+                                <h1><field name="affiliate_id" placeholder="Select Affiliate..."/></h1>
+                                <div class="wbl-profile-subtitle mt-2">
+                                    <span class="wbl-badge-type">Wallet Account</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini KPIs in Header -->
+                        <div class="wbl-profile-kpis">
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-success"><field name="total_credit" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label">Total Earned</div>
+                            </div>
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-danger"><field name="total_debit" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label">Total Withdrawn</div>
+                            </div>
+                            <div class="wbl-kpi-box" style="background-color: var(--wbl-bg-light);">
+                                <div class="wbl-kpi-val text-primary" style="font-size: 2rem;"><field name="current_balance" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label text-primary">Current Balance</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reward KPI Cards -->
+                    <div class="wbl-reward-kpis">
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-purple"><i class="fa fa-trophy"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="total_earnings" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Total Earnings</div>
+                                <div class="wbl-reward-kpi-sub">All time</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-green"><i class="fa fa-certificate"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="badge_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Badge Rewards</div>
+                                <div class="wbl-reward-kpi-sub">From <field name="badge_reward_count" readonly="1"/> Badges</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-pink"><i class="fa fa-birthday-cake"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="birthday_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Birthday Rewards</div>
+                                <div class="wbl-reward-kpi-sub">Total Earned</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-blue"><i class="fa fa-calendar"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="anniversary_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Anniversary Rewards</div>
+                                <div class="wbl-reward-kpi-sub">Total Earned</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wbl-form-grid">
+                        <div class="wbl-col" style="grid-column: 1 / -1;">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Wallet Configuration</h3>
+                                <group>
+                                    <field name="currency_id"/>
+                                    <field name="total_credit"/>
+                                    <field name="total_debit"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--Action -->
+    <record id="action_affiliate_wallet" model="ir.actions.act_window">
+        <field name="name">Wallet</field>
+        <field name="res_model">pos.affiliate.wallet</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pos_affiliate_wallet_search"/>
+    </record>
+
+</odoo>

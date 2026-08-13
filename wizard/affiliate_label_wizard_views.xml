@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <record id="view_affiliate_label_wizard"
+            model="ir.ui.view">
+
+        <field name="name">affiliate.label.wizard.form</field>
+        <field name="model">affiliate.label.wizard</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Print Labels" class="wbl_premium_form">
+                <field name="affiliate_id" invisible="1"/>
+                <field name="print_type" invisible="1"/>
+
+                <sheet class="wbl_premium_sheet" style="padding: 32px !important;">
+                    <div class="wbl-profile-titles mb-4">
+                        <h2 style="font-size: 1.5rem; color: #111827; margin: 0;"><i class="fa fa-print"/> Print Configuration</h2>
+                        <p class="text-muted" style="margin-top: 4px;">Configure label options for <field name="affiliate_id" readonly="1" nolabel="1" class="fw-bold"/></p>
+                    </div>
+
+                    <div class="wbl-form-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div class="wbl-card" style="padding: 20px; box-shadow: none; border: 1px solid #E5E7EB;">
+                            <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Settings</h3>
+                            <group>
+                                <field name="copies"/>
+                                <field name="print_type" invisible="1"/>
+                                <field name="label_format" widget="radio" options="{'horizontal': false}"/>
+                            </group>
+                        </div>
+
+                        <div class="wbl-card" style="padding: 20px; box-shadow: none; border: 1px solid #E5E7EB;">
+                            <h3 class="wbl-card-title"><i class="fa fa-pencil"/> Additional Content</h3>
+                            <group>
+                                <field name="extra_content"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+
+                <footer class="wbl_premium_header" style="background: #F9FAFB; border-top: 1px solid #E5E7EB; margin-top: 0;">
+                    <button name="action_print" type="object" string="Print Labels" class="btn-primary" icon="fa-print"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+
+        </field>
+
+    </record>
+
+    <record id="action_affiliate_label_wizard"
+            model="ir.actions.act_window">
+
+        <field name="name">Print Labels</field>
+        <field name="res_model">affiliate.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+
+    </record>
+
+</odoo>

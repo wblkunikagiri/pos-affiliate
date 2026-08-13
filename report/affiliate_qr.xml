@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <template id="report_affiliate_qr">
+        <t t-call="web.html_container">
+
+            <t t-set="label_items" t-value="[]"/>
+
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="range(copies)" t-as="i">
+                    <t t-set="label_items" t-value="label_items + [o]"/>
+                </t>
+            </t>
+
+            <t t-set="label_rows"
+               t-value="[label_items[i:i + columns] for i in range(0, len(label_items), columns)]"/>
+
+            <div class="page">
+
+                <style>
+
+                    *{
+                        box-sizing:border-box;
+                    }
+
+                    .aff-qr-table{
+                        width:100%;
+                        border-collapse:separate;
+                        border-spacing:8px;
+                        table-layout:fixed;
+                    }
+
+                    .aff-qr-cell{
+                        padding:0;
+                        vertical-align:top;
+                    }
+
+                    .aff-qr-card{
+                        border:1px solid #dfe3e8;
+                        border-radius:12px;
+                        background:#fff;
+                        overflow:hidden;
+                        text-align:center;
+                        padding:8px;
+                    }
+
+                    .aff-qr-name{
+                        font-size:11px;
+                        font-weight:bold;
+                        margin-bottom:4px;
+                    }
+
+                    .aff-qr-ref{
+                        font-size:10px;
+                        color:#666;
+                        margin-bottom:6px;
+                    }
+
+                    .aff-qr-image{
+                        width:100%;
+                        text-align:center;
+                    }
+
+                    .aff-qr-image img{
+                        width:100%;
+                        max-width:170px;
+                        height:auto;
+                        margin:auto;
+                        display:block;
+                    }
+
+                    .aff-qr-footer{
+                        margin-top:6px;
+                        font-size:10px;
+                        color:#888;
+                    }
+
+                </style>
+
+                <table class="aff-qr-table">
+
+                    <t t-foreach="label_rows" t-as="row">
+
+                        <tr>
+
+                            <t t-foreach="row" t-as="lbl">
+
+                                <td class="aff-qr-cell">
+
+                                    <div class="aff-qr-card">
+
+                                        <div class="aff-qr-name">
+                                            <t t-esc="lbl.name"/>
+                                        </div>
+
+                                        <div class="aff-qr-ref">
+                                            <t t-esc="lbl.referral_code"/>
+                                        </div>
+
+                                        <div class="aff-qr-image">
+
+                                            <img
+                                                t-if="lbl.qr_code_image"
+                                                t-att-src="'data:image/png;base64,%s' % (lbl.qr_code_image.decode('utf-8') if isinstance(lbl.qr_code_image, bytes) else lbl.qr_code_image)"
+                                            />
+
+                                        </div>
+
+                                        <div class="aff-qr-footer">
+                                            AFFILIATE QR
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                            </t>
+
+                            <t t-if="len(row) &lt; columns">
+                                <t t-foreach="range(columns-len(row))" t-as="i">
+                                    <td class="aff-qr-cell"/>
+                                </t>
+                            </t>
+
+                        </tr>
+
+                    </t>
+
+                </table>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

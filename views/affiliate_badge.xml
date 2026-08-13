@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <!-- List View -->
+    <record id="view_affiliate_badge_list" model="ir.ui.view">
+        <field name="name">affiliate_badge_list</field>
+        <field name="model">affiliate.badge</field>
+        <field name="arch" type="xml">
+            <list class="wbl_premium_list">
+                <field name="name" required="True"/>
+                <field name="code" required="True"/>
+                <field name="type" />
+                <field name="operator"/>
+                <field name="value"/>
+                <field name="is_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Form View -->
+    <record id="view_affiliate_badge_form" model="ir.ui.view">
+        <field name="name">affiliate.badge.form</field>
+        <field name="model">affiliate.badge</field>
+        <field name="arch" type="xml">
+            <form string="Affiliate Badge" class="wbl_premium_form">
+                <sheet class="wbl_premium_sheet">
+
+                    <!-- === Stat Buttons === -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_toggle_is_published"
+                                invisible="not is_published"
+                                class="oe_stat_button"
+                                type="object"
+                                icon="fa-globe">
+                            <div class="o_stat_info o_field_widget">
+                                <span class="o_stat_text text-success">Published</span>
+                            </div>
+                        </button>
+                        <button name="action_toggle_is_published"
+                                invisible="is_published"
+                                class="oe_stat_button"
+                                type="object"
+                                icon="fa-eye-slash">
+                            <div class="o_stat_info o_field_widget">
+                                <span class="o_stat_text text-danger">Unpublished</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Published" bg_color="bg-success" invisible="not is_published"/>
+
+                    <!-- Top Profile Dashboard -->
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <field name="image" widget="image" class="wbl-avatar-lg" options="{'size':[120,120]}"/>
+                            <div class="wbl-profile-titles">
+                                <h1><field name="name" placeholder="Badge Name"/></h1>
+                                <div class="wbl-profile-subtitle d-flex align-items-center gap-1">
+                                    <span>Code:</span> <strong><field name="code" class="mb-0"/></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini KPIs in Header -->
+                        <div class="wbl-profile-kpis">
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-primary" style="text-transform: capitalize;"><field name="type" readonly="1"/></div>
+                                <div class="wbl-kpi-label">Condition Type</div>
+                            </div>
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val"><field name="value" readonly="1"/></div>
+                                <div class="wbl-kpi-label">Target Value</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="wbl-form-grid">
+                        <div class="wbl-col">
+
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Condition Settings</h3>
+                                <group>
+                                    <field name="type"/>
+                                    <field name="operator"/>
+                                    <field name="value"/>
+                                </group>
+                            </div>
+                        </div>
+
+
+                        <div class="wbl-card">
+                            <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Rewards</h3>
+                            <group>
+                                <field name="bonus_amount"/>
+                                <field name="anniversary_reward"/>
+                                <field name="birthday_reward"/>
+                                <field name="priority_setting"/>
+                                <field name="settlement_days"/>
+                                <field name="dedicated_account_manager"/>
+                            </group>
+                        </div>
+                    </div>
+
+        <notebook class="wbl_premium_notebook">
+            <page string="Description" icon="fa-align-left">
+                <field name="description" widget="html" nolabel="1" placeholder="Write something here."/>
+            </page>
+        </notebook>
+
+    </sheet>
+</form>
+        </field>
+        </record>
+
+
+        <!-- Search View -->
+
+<record id="view_affiliate_badge_search" model="ir.ui.view">
+<field name="name">affiliate.badge.search</field>
+<field name="model">affiliate.badge</field>
+<field name="arch" type="xml">
+    <search>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="type"/>
+    </search>
+</field>
+</record>
+
+        <!-- ================= Badge Menu ================= -->
+<record id="action_affiliate_badge" model="ir.actions.act_window">
+<field name="name">Affiliate Badges</field>
+<field name="res_model">affiliate.badge</field>
+<field name="view_mode">list,form</field>
+<field name="view_id" ref="view_affiliate_badge_list"/>
+<field name="search_view_id" ref="view_affiliate_badge_search"/>
+</record>
+        </odoo>

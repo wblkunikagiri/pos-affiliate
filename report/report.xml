@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data>
+
+        <record id="action_report_affiliate_qr_2x7" model="ir.actions.report">
+            <field name="name">Affiliate QR 2 x 7</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_qr_2x7</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_qr_2x7</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+        <record id="action_report_affiliate_qr_4x7" model="ir.actions.report">
+            <field name="name">Affiliate QR 4 x 7</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_qr_4x7</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_qr_4x7</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+        <record id="action_report_affiliate_qr_4x12" model="ir.actions.report">
+            <field name="name">Affiliate QR 4 x 12</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_qr_4x12</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_qr_4x12</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+        <record id="action_report_affiliate_qr_dymo" model="ir.actions.report">
+            <field name="name">Affiliate QR Dymo</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_qr_dymo</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_qr_dymo</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_dymo"/>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+        <record id="action_report_affiliate_qr_zpl" model="ir.actions.report">
+            <field name="name">Affiliate QR ZPL</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_qr_zpl</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_qr_zpl</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_zpl"/>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+        <!-- 2 x 7 LABEL -->
+
+        <record id="action_report_affiliate_label_2x7" model="ir.actions.report">
+            <field name="name">Affiliate Label 2 x 7</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_label_2x7</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_label_2x7</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+
+        </record>
+
+        <!-- 4 x 7 LABEL -->
+
+        <record id="action_report_affiliate_label_4x7" model="ir.actions.report">
+            <field name="name">Affiliate Label 4 x 7</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_label_4x7</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_label_4x7</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+
+        </record>
+
+        <!-- 4 x 12 LABEL -->
+
+        <record id="action_report_affiliate_label_4x12" model="ir.actions.report">
+            <field name="name">Affiliate Label 4 x 12</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_label_4x12</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_label_4x12</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_label_sheet"/>
+            <field name="binding_model_id" eval="False"/>
+
+        </record>
+
+        <!-- DYMO LABEL -->
+
+        <record id="action_report_affiliate_label_dymo" model="ir.actions.report">
+            <field name="name">Affiliate Dymo Label</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_label_dymo</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_label_dymo</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_dymo"/>
+            <field name="binding_model_id" eval="False"/>
+
+        </record>
+
+        <!-- ZPL LABEL -->
+
+        <record id="action_report_affiliate_label_zpl" model="ir.actions.report">
+            <field name="name">Affiliate ZPL Label</field>
+            <field name="model">pos.affiliate.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">wbl_pos_affiliate.report_affiliate_label_zpl</field>
+            <field name="report_file">wbl_pos_affiliate.report_affiliate_label_zpl</field>
+            <field name="paperformat_id"
+                   ref="wbl_pos_affiliate.paperformat_affiliate_zpl"/>
+            <field name="binding_model_id" eval="False"/>
+
+        </record>
+
+    </data>
+</odoo>

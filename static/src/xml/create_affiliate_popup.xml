@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.CreateAffiliatePopup">
+        <Dialog
+            title="''"
+            contentClass="'create-affiliate-popup-dialog p-0'"
+            header="false">
+
+            <div class="create-affiliate-popup d-flex flex-column" style="min-width: 480px; max-height: 80vh;">
+
+                <!-- Header -->
+                <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                    <div class="fw-semibold">
+                        <t t-if="props.affiliate">Edit Affiliate</t>
+                        <t t-else="">Create Affiliate</t>
+                    </div>
+                    <button class="btn-close" t-on-click="cancel" aria-label="Close"/>
+                </div>
+
+                <!-- Form body -->
+                <div class="flex-grow-1 overflow-auto p-4" style="background-color: #F5F6FA;">
+                    
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <!-- Editable Section -->
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">General Information</h6>
+                        <div class="row g-3 mb-4">
+                            <!-- Name -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted small text-uppercase">Name</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="e.g. John Doe"
+                                    t-model="state.name"/>
+                            </div>
+                            
+                            <!-- Customer search -->
+                            <div class="col-md-6 position-relative">
+                                <label class="form-label fw-semibold text-muted small text-uppercase">Customer</label>
+
+                                <t t-if="!state.selectedPartner">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="Click to browse or type to search..."
+                                        t-model="state.partnerSearchTerm"
+                                        t-on-input="onPartnerInput"
+                                        t-on-focus="onPartnerFocus"
+                                        t-on-blur="closePartnerDropdown"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="form-control d-flex align-items-center justify-content-between bg-light">
+                                        <span t-esc="state.selectedPartner.display_name"/>
+                                        <i class="fa fa-times text-muted" style="cursor:pointer;" t-on-click="clearSelectedPartner"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="state.showPartnerDropdown and !state.selectedPartner">
+                                    <div class="partner-dropdown position-absolute w-100 shadow-sm border rounded"
+                                         style="z-index: 1000; max-height: 260px; overflow-auto; top: 100%; left: 0; background-color: #ffffff !important; opacity: 1 !important;">
+                                        <t t-if="state.partnerSearching">
+                                            <div class="px-3 py-2 text-muted small" style="background-color: #ffffff !important;">Searching...</div>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-if="!state.partnerResults.length">
+                                                <div class="px-3 py-2 text-muted small" style="background-color: #ffffff !important;">No contacts found</div>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-foreach="state.partnerResults" t-as="partner" t-key="partner.id">
+                                                    <div class="partner-option px-3 py-2"
+                                                         style="background-color: #ffffff !important;"
+                                                         t-on-mousedown="() => this.selectPartner(partner)">
+                                                        <t t-esc="partner.display_name"/>
+                                                    </div>
+                                                </t>
+                                            </t>
+
+                                            <!-- Quick-create -->
+                                            <t t-if="state.partnerSearchTerm.trim()">
+                                                <div class="partner-option partner-create-option px-3 py-2 border-top"
+                                                     style="background-color: #ffffff !important; color: #4F46E5; font-weight: 500;"
+                                                     t-on-mousedown="() => this.createPartnerQuick()">
+                                                    <t t-if="state.creatingPartner">
+                                                        Creating...
+                                                    </t>
+                                                    <t t-else="">
+                                                        <i class="fa fa-plus me-1"/>
+                                                        Create "<t t-esc="state.partnerSearchTerm.trim()"/>"
+                                                    </t>
+                                                </div>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Affiliate Type -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted small text-uppercase">Affiliate Type</label>
+                                <select class="form-select" t-model="state.affiliate_type" t-on-change="onAffiliateTypeChange">
+                                    <option value="">Select type...</option>
+                                    <t t-foreach="affiliateTypeOptions" t-as="opt" t-key="opt.value">
+                                        <option t-att-value="opt.value" t-esc="opt.label"/>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Plan -->
+                            <div class="col-md-6 position-relative">
+                                <label class="form-label fw-semibold text-muted small text-uppercase">Plan</label>
+                                <t t-if="state.loadingPlans">
+                                    <div class="text-muted small">Loading plans...</div>
+                                </t>
+                                <t t-else="">
+                                    <t t-if="!state.selectedPlan">
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            placeholder="Click to browse or type to search..."
+                                            t-model="state.planSearchTerm"
+                                            t-on-input="onPlanInput"
+                                            t-on-focus="onPlanFocus"
+                                            t-on-blur="closePlanDropdown"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="form-control d-flex align-items-center justify-content-between bg-light">
+                                            <span t-esc="state.selectedPlan.name"/>
+                                            <i class="fa fa-times text-muted" style="cursor:pointer;" t-on-click="clearSelectedPlan"/>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="state.showPlanDropdown and !state.selectedPlan">
+                                        <div class="partner-dropdown position-absolute w-100 shadow-sm border rounded"
+                                             style="z-index: 1000; max-height: 220px; overflow-auto; top: 100%; left: 0; background-color: #ffffff !important; opacity: 1 !important;">
+                                            <t t-if="!state.planResults.length">
+                                                <div class="px-3 py-2 text-muted small" style="background-color: #ffffff !important;">No plans found</div>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-foreach="state.planResults" t-as="plan" t-key="plan.id">
+                                                    <div class="partner-option px-3 py-2"
+                                                         style="background-color: #ffffff !important;"
+                                                         t-on-mousedown="() => this.selectPlanOption(plan)">
+                                                        <t t-esc="plan.name"/>
+                                                    </div>
+                                                </t>
+                                            </t>
+
+                                            <!-- Create new plan -->
+                                            <div class="partner-option partner-create-option px-3 py-2 border-top"
+                                                 style="background-color: #ffffff !important; color: #4F46E5; font-weight: 500;"
+                                                 t-on-mousedown="() => this.openCreatePlanPopup()">
+                                                <i class="fa fa-plus me-1"/>
+                                                Create New Plan
+                                            </div>
+                                        </div>
+                                    </t>
+                                </t>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-muted small text-uppercase">Description</label>
+                                <textarea
+                                    class="form-control"
+                                    rows="2"
+                                    placeholder="Description..."
+                                    t-model="state.description"/>
+                            </div>
+
+                        </div>
+
+                        <!-- Readonly Details  -->
+                        <t t-if="props.affiliate">
+                            <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">Affiliate Details</h6>
+                            <div class="row g-3 bg-light p-3 rounded border">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <i class="fa fa-envelope text-muted me-3 fs-5"/>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold" style="font-size: 0.75rem;">Email</div>
+                                        <div class="fw-medium"><t t-esc="state.email || 'N/A'"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <i class="fa fa-phone text-muted me-3 fs-5"/>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold" style="font-size: 0.75rem;">Phone</div>
+                                        <div class="fw-medium"><t t-esc="state.phone || 'N/A'"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center mt-4">
+                                    <i class="fa fa-qrcode text-muted me-3 fs-5"/>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold" style="font-size: 0.75rem;">Referral Code</div>
+                                        <div class="fw-medium"><t t-esc="state.referral_code || 'N/A'"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center mt-4">
+                                    <i class="fa fa-calendar text-muted me-3 fs-5"/>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold" style="font-size: 0.75rem;">Joining Date</div>
+                                        <div class="fw-medium"><t t-esc="state.joining_date || 'N/A'"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-4 pt-3 border-top">
+                                    <div class="d-flex align-items-center p-3 bg-white rounded shadow-sm border border-success border-opacity-25">
+                                        <div class="bg-success bg-opacity-10 rounded-circle p-3 me-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                            <i class="fa fa-money text-success fs-3"/>
+                                        </div>
+                                        <div>
+                                            <div class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">Available Wallet Balance</div>
+                                            <div class="fw-bolder text-success" style="font-size: 1.75rem; line-height: 1;"><t t-esc="env.utils.formatCurrency(state.wallet_balance)"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="cancel">Cancel</button>
+                <button
+                    class="btn btn-primary"
+                    t-att-disabled="state.saving"
+                    t-on-click="() => this.createAffiliate()">
+                    <t t-if="state.saving">
+                        <t t-if="props.affiliate">Saving...</t>
+                        <t t-else="">Creating...</t>
+                    </t>
+                    <t t-else="">
+                        <t t-if="props.affiliate">Save</t>
+                        <t t-else="">Create</t>
+                    </t>
+                </button>
+            </t>
+
+        </Dialog>
+    </t>
+
+</templates>

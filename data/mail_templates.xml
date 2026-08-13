@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data noupdate="0">
+        <!-- Affiliate Created Template -->
+        <record id="mail_template_affiliate_created" model="mail.template">
+            <field name="name">Affiliate Created: Welcome Email</field>
+            <field name="model_id" ref="wbl_pos_affiliate.model_pos_affiliate_partner"/>
+            <field name="subject">Welcome to the {{ object.company_id.name }} Affiliate Program!</field>
+            <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="description">Sent to affiliates when their account is created.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Affiliate Program</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Welcome Aboard</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 20px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Welcome to the <strong style="color:#0f172a;"><t t-out="object.company_id.name or 'our company'"></t></strong> Affiliate Program.
+                                                Your account has been created successfully — you can start earning commissions by referring customers today.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:20px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Your Referral Code</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:26px;font-weight:700;letter-spacing:2px;font-family:Consolas,Monaco,monospace;">
+                                                            <t t-out="object.referral_code or 'N/A'"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0 0 8px 0;color:#64748b;font-size:14px;line-height:1.6;">
+                                                Share this code with customers at the point of sale to earn commission on their purchases.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                If you have any questions, feel free to contact us.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong><t t-out="object.company_id.name or 'The Team'"></t></strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from <t t-out="object.company_id.name or 'the affiliate program'"></t>. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Commission Earned Template -->
+        <record id="mail_template_commission_earned" model="mail.template">
+            <field name="name">Affiliate Commission: Earned</field>
+            <field name="model_id" ref="wbl_pos_affiliate.model_pos_affiliate_commission"/>
+            <field name="subject">New Commission Earned from {{ object.affiliate_id.company_id.name or 'our company' }}!</field>
+            <field name="email_from">{{ object.affiliate_id.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.affiliate_id.email }}</field>
+            <field name="description">Sent to affiliates when a new commission is generated.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Commission Update</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">You Earned a Commission</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.affiliate_id.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Great news — a new commission has been credited to your affiliate account.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:20px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Commission Earned</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:28px;font-weight:700;">
+                                                            <t t-out="format_amount(object.commission_amount, object.currency_id)"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;border:1px solid #e2e8f0;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;width:40%;">Order</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">
+                                                        <t t-out="object.order_id.name or 'N/A'"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;">Sale Amount</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">
+                                                        <t t-out="format_amount(object.sale_amount, object.currency_id)"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;color:#64748b;font-size:13px;">Commission</td>
+                                                    <td style="padding:14px 20px;color:#0f766e;font-size:14px;font-weight:700;text-align:right;">
+                                                        <t t-out="format_amount(object.commission_amount, object.currency_id)"></t>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Keep up the great work!
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.order_id.company_id.name or object.affiliate_id.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Wallet Credited Template -->
+        <record id="mail_template_wallet_credited" model="mail.template">
+            <field name="name">Affiliate Wallet: Credited</field>
+            <field name="model_id" ref="wbl_pos_affiliate.model_pos_affiliate_wallet"/>
+            <field name="subject">Your Wallet has been Credited</field>
+            <field name="email_from">{{ object.affiliate_id.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.affiliate_id.email }}</field>
+            <field name="description">Sent to affiliates when their wallet balance increases.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Wallet Update</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Wallet Credited</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.affiliate_id.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Your affiliate wallet has been credited. Here is your updated balance:
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:20px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Current Balance</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:28px;font-weight:700;">
+                                                            <t t-out="format_amount(object.current_balance, object.currency_id)"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Thank you for your continued partnership.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.affiliate_id.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Settlement Completed Template -->
+        <record id="mail_template_settlement_completed" model="mail.template">
+            <field name="name">Affiliate Settlement: Completed</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">Settlement Completed</field>
+            <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.partner_id.email }}</field>
+            <field name="description">Sent to affiliates when a settlement is completed.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Settlement</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Settlement Completed</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.partner_id.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                We are pleased to confirm that your settlement has been processed successfully.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;border:1px solid #e2e8f0;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;width:40%;">Document</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">
+                                                        <t t-out="object.name or 'N/A'"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;">Amount</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f766e;font-size:14px;font-weight:700;text-align:right;">
+                                                        <t t-out="format_amount(object.amount_total, object.currency_id)"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;color:#64748b;font-size:13px;">Status</td>
+                                                    <td style="padding:14px 20px;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">Completed</td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                If you have any questions about this settlement, please contact us.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Payment Completed Template -->
+        <record id="mail_template_payment_completed" model="mail.template">
+            <field name="name">Affiliate Payment: Completed</field>
+            <field name="model_id" ref="account.model_account_payment"/>
+            <field name="subject">Payment Successfully Completed</field>
+            <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.partner_id.email }}</field>
+            <field name="description">Sent to affiliates when a payment is marked as Paid.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Payment Confirmation</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Payment Completed</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.partner_id.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                This confirms that your payment has been completed successfully.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:20px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Amount Paid</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:28px;font-weight:700;">
+                                                            <t t-out="format_amount(object.amount, object.currency_id)"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;border:1px solid #e2e8f0;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;width:40%;">Payment Ref</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">
+                                                        <t t-out="object.name or 'N/A'"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;color:#64748b;font-size:13px;">Status</td>
+                                                    <td style="padding:14px 20px;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">Paid</td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Thank you for your great work!
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Settlement Status Template -->
+        <record id="mail_template_settlement_status" model="mail.template">
+            <field name="name">Affiliate Settlement: Status Update</field>
+            <field name="model_id" ref="wbl_pos_affiliate.model_pos_affiliate_settlement"/>
+            <field name="subject">Settlement Request {{ object.state.title() }}</field>
+            <field name="email_from">{{ object.affiliate_id.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.affiliate_id.email }}</field>
+            <field name="description">Sent to affiliates when settlement status changes.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Settlement Update</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Request Status Changed</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.affiliate_id.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                There is an update on your settlement request.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:20px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Settlement Amount</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:28px;font-weight:700;">
+                                                            <t t-out="format_amount(object.amount, object.currency_id)"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;border:1px solid #e2e8f0;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;width:40%;">Reference</td>
+                                                    <td style="padding:14px 20px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:600;text-align:right;">
+                                                        <t t-out="object.settlement_id or 'N/A'"></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:14px 20px;color:#64748b;font-size:13px;">Status</td>
+                                                    <td style="padding:14px 20px;color:#0f766e;font-size:14px;font-weight:700;text-align:right;text-transform:capitalize;">
+                                                        <t t-out="object.state"></t>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                If you have any questions, please contact us.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.affiliate_id.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Badge Achievement Template -->
+        <record id="mail_template_badge_achieved" model="mail.template">
+            <field name="name">Affiliate Badge: Achieved</field>
+            <field name="model_id" ref="wbl_pos_affiliate.model_pos_affiliate_partner"/>
+            <field name="subject">Congratulations! You earned the {{ ctx.get('badge_name') }} badge!</field>
+            <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="description">Sent to affiliates when they achieve a new badge.</field>
+            <field name="body_html" type="html">
+                <div style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f6f8;padding:32px 16px;">
+                        <tr>
+                            <td align="center">
+                                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
+                                    <tr>
+                                        <td style="background-color:#0f766e;padding:28px 32px;text-align:center;">
+                                            <p style="margin:0;color:#ffffff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">Achievement Unlocked</p>
+                                            <h1 style="margin:8px 0 0 0;color:#ffffff;font-size:24px;font-weight:700;line-height:1.3;">Congratulations!</h1>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:32px;">
+                                            <p style="margin:0 0 16px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Dear <strong style="color:#0f172a;"><t t-out="object.name or 'Affiliate'"></t></strong>,
+                                            </p>
+                                            <p style="margin:0 0 24px 0;color:#334155;font-size:15px;line-height:1.6;">
+                                                You have reached a new milestone in the affiliate program. A new badge has been unlocked for your account.
+                                            </p>
+                                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;background-color:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;">
+                                                <tr>
+                                                    <td style="padding:28px 24px;text-align:center;">
+                                                        <p style="margin:0 0 8px 0;color:#0f766e;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">New Badge</p>
+                                                        <p style="margin:0;color:#0f172a;font-size:24px;font-weight:700;">
+                                                            <t t-out="ctx.get('badge_name') or 'Achievement'"></t>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <p style="margin:0;color:#334155;font-size:15px;line-height:1.6;">
+                                                Keep up the great work and enjoy any rewards linked to this badge.
+                                            </p>
+                                            <p style="margin:24px 0 0 0;color:#0f172a;font-size:15px;line-height:1.6;">
+                                                Best regards,<br/>
+                                                <strong>The <t t-out="object.company_id.name or 'company'"></t> Team</strong>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;text-align:center;">
+                                            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">
+                                                This is an automated message from the affiliate program. Please do not reply directly to this email.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

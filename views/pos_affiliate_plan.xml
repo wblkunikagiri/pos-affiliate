@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data>
+
+        <!-- list View -->
+        <record id="view_pos_affiliate_plan_list" model="ir.ui.view">
+            <field name="name">pos.affiliate.plan.list</field>
+            <field name="model">pos.affiliate.plan</field>
+            <field name="arch" type="xml">
+                <list class="wbl_premium_list">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="commission_type" widget="badge"/>
+                    <field name="calculate_on"/>
+                    <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="is_active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_pos_affiliate_plan_form" model="ir.ui.view">
+            <field name="name">pos.affiliate.plan.form</field>
+            <field name="model">pos.affiliate.plan</field>
+            <field name="arch" type="xml">
+                <form string="Affiliate Plan" class="wbl_premium_form">
+                    <header class="wbl_premium_header">
+                        <button name="action_set_active" string="Activate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_set_expired" string="Mark as Expired" type="object" class="btn-secondary" invisible="state != 'active'"/>
+                        <button name="action_set_achieved" string="Mark as Achieved" type="object" class="btn-secondary" invisible="state != 'active'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,active,expired,achieved" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet class="wbl_premium_sheet">
+                        <div class="wbl-profile-dashboard">
+                            <div class="wbl-profile-left">
+                                <div class="wbl-profile-titles">
+                                    <h1><field name="name" placeholder="Plan Name..."/></h1>
+                                    <div class="wbl-profile-subtitle mt-2">
+                                        <span class="wbl-badge-type">Plan Details</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wbl-form-grid">
+                            <div class="wbl-col">
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-info-circle"/> Basic Settings</h3>
+                                    <group>
+                                        <field name="code" required="True"/>
+                                        <field name="company_id"/>
+                                        <field name="currency_id"/>
+                                        <field name="is_active" widget="boolean_toggle"/>
+                                    </group>
+                                </div>
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-calendar"/> Validity</h3>
+                                    <group>
+                                        <field name="start_date"/>
+                                        <field name="end_date"/>
+                                        <field name="auto_expire"/>
+                                    </group>
+                                </div>
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title">
+                                        <i class="fa fa-shopping-cart"/> Customer Loyalty
+                                    </h3>
+                                    <group>
+                                        <field name="min_order_amount"/>
+                                        <field name="discount_type"/>
+
+                                        <field name="discount_percentage"
+                                               invisible="discount_type != 'percentage'"/>
+
+                                        <field name="fixed_discount"
+                                               invisible="discount_type != 'fixed'"/>
+
+                                        <field name="free_product_id" widget="many2many_tags"
+                                               invisible="discount_type != 'free_product'"/>
+                                    </group>
+                                </div>
+                            </div>
+
+                            <div class="wbl-col">
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-percent"/> Commission Model</h3>
+                                    <group>
+                                        <field name="commission_type"/>
+                                        <field name="calculate_on"/>
+                                        <field name="percentage" invisible="commission_type not in ('percentage', 'hybrid')"/>
+                                        <field name="fixed_amount" invisible="commission_type not in ('fixed', 'hybrid')"/>
+                                        <field name="min_commission" invisible="commission_type == 'slab'"/>
+                                        <field name="max_commission" invisible="commission_type == 'slab'"/>
+                                        <field name="slab_from_amount" invisible="commission_type != 'slab'"/>
+                                        <field name="slab_to_amount" invisible="commission_type != 'slab'"/>
+                                        <field name="slab_commission_type" string="Commission Type" invisible="commission_type != 'slab'"/>
+                                        <field name="slab_percentage" string="Percentage" invisible="commission_type != 'slab' or slab_commission_type != 'percentage'"/>
+                                        <field name="slab_fixed_amount" string="Fixed Amount" invisible="commission_type != 'slab' or slab_commission_type != 'fixed'"/>
+                                        <field name="rounding_method"/>
+                                    </group>
+                                </div>
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Configuration</h3>
+                                    <group>
+                                        <field name="approval_required"/>
+                                        <field name="auto_wallet_credit"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+
+                        <notebook class="wbl_premium_notebook">
+
+                            <page string="Description">
+                                <field name="description" placeholder="Write Description Here.." nolabel="1"/>
+                            </page>
+                            <page string="Notes">
+                                <field name="note" placeholder="Write Note Here.." nolabel="1"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_pos_affiliate_plan" model="ir.actions.act_window">
+            <field name="name">Affiliate Plans</field>
+            <field name="res_model">pos.affiliate.plan</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

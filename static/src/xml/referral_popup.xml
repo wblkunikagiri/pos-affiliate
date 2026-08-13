@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.AffiliatePopup">
+        <Dialog
+            title="''"
+            contentClass="'h-100'"
+            bodyClass="'partner-list p-0'">
+
+            <t t-set-slot="header">
+                <button class="btn btn-primary btn-lg lh-lg me-2" 
+                        t-att-disabled="state.opening"
+                        t-on-click="() => this.openCreateForm()">
+                    Create
+                </button>
+                <span class="modal-title fs-4">Choose Affiliate</span>
+                <div class="ms-auto position-relative" style="max-width: 400px; width: 100%;">
+                    <i class="fa fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"/>
+                    <input
+                        type="text"
+                        class="form-control form-control-lg ps-5"
+                        placeholder="Search Affiliates..."
+                        t-model="state.searchTerm"/>
+                </div>
+            </t>
+
+            <div class="h-100 overflow-auto bg-view">
+                <t t-if="state.loading">
+                    <div class="p-4 text-center text-muted">Loading affiliates...</div>
+                </t>
+                <t t-elif="!filteredAffiliates.length">
+                    <div class="p-4 text-center text-muted">No affiliates found</div>
+                </t>
+                <t t-else="">
+                    <table class="table table-hover mb-0">
+                        <tbody>
+                            <t t-foreach="filteredAffiliates" t-as="affiliate" t-key="affiliate.id">
+                                <tr class="partner-line partner-info"
+                                    t-att-class="{'selected': state.selectedIds.has(affiliate.id)}"
+                                    style="cursor:pointer;"
+                                    t-on-click="() => this.selectAffiliate(affiliate)">
+                                    
+                                    <td class="text-break w-25 align-middle ps-4">
+                                        <b t-esc="affiliate.name"/>
+                                        <div class="company-field text-bg-muted" t-esc="affiliate.affiliate_type_label"/>
+                                    </td>
+                                    
+                                    <td class="align-middle text-muted w-25">
+                                        <div class="partner-line-adress" t-if="affiliate.referral_code">
+                                            Code: <t t-esc="affiliate.referral_code"/>
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="partner-line-email align-middle">
+                                        <div t-if="affiliate.phone">
+                                            <i class="fa fa-fw fa-phone me-2"/><t t-esc="affiliate.phone"/>
+                                        </div>
+                                        <div t-if="affiliate.email" class="email-field">
+                                            <i class="fa fa-fw fa-paper-plane-o me-2"/><t t-esc="affiliate.email"/>
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="edit-partner-button-cell align-middle pe-0" style="width: 50px;">
+                                        <button t-if="props.isMulti and state.selectedIds.has(affiliate.id)" 
+                                                t-on-click.stop="() => this.selectAffiliate(affiliate)" 
+                                                class="unselect-tag d-lg-inline-block d-none btn btn-link btn-lg mt-1 float-end text-success">
+                                            <i class="fa fa-check"/>
+                                        </button>
+                                    </td>
+                                    
+                                    <td class="edit-partner-button-cell align-middle text-end pe-4" style="width: 80px;">
+                                        <Dropdown>
+                                            <button class="btn btn-light btn-lg lh-lg border float-end" t-on-click.stop="">
+                                                <i class="fa fa-fw fa-bars"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.editAffiliate(affiliate)">
+                                                    Edit Details
+                                                </DropdownItem>
+                                                <DropdownItem onSelected="() => this.deleteAffiliate(affiliate)">
+                                                    <span class="text-danger">Delete</span>
+                                                </DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                    </td>
+                                    
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 justify-content-center">
+                    <button class="btn btn-secondary btn-lg lh-lg mx-2" style="min-width: 140px;" t-on-click="cancel">
+                        Discard
+                    </button>
+                    <button t-if="props.isMulti" class="btn btn-primary btn-lg lh-lg mx-2" t-on-click="confirmSelection">
+                        Confirm Selection
+                    </button>
+                </div>
+            </t>
+
+        </Dialog>
+    </t>
+
+</templates>

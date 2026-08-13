@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data>
+        <record id="module_category_pos_affiliate"
+                model="ir.module.category">
+
+            <field name="name">POS Affiliate</field>
+            <field name="description">
+                POS Affiliate Access Rights
+            </field>
+
+            <field name="sequence">35</field>
+
+        </record>
+
+        <!-- Privilege -->
+
+        <record id="privilege_pos_affiliate"
+                model="res.groups.privilege">
+
+            <field name="name">POS Affiliate</field>
+
+            <field name="category_id"
+                   ref="module_category_pos_affiliate"/>
+
+             <field name="sequence">10</field>
+
+        </record>
+
+        <!-- User -->
+
+        <record id="group_pos_affiliate_user"
+                model="res.groups">
+
+            <field name="name">User</field>
+
+            <field name="sequence">10</field>
+
+            <field name="privilege_id"
+                   ref="privilege_pos_affiliate"/>
+
+            <field name="implied_ids"
+                   eval="[(4, ref('base.group_user'))]"/>
+
+        </record>
+
+        <!-- Manager -->
+
+        <record id="group_pos_affiliate_manager"
+                model="res.groups">
+
+            <field name="name">Manager</field>
+
+            <field name="sequence">20</field>
+
+            <field name="privilege_id"
+                   ref="privilege_pos_affiliate"/>
+
+            <field name="implied_ids"
+                   eval="[(4, ref('group_pos_affiliate_user'))]"/>
+
+        </record>
+
+        <!-- Finance -->
+
+        <record id="group_pos_affiliate_finance"
+                model="res.groups">
+
+            <field name="name">Finance</field>
+
+            <field name="sequence">30</field>
+
+            <field name="privilege_id"
+                   ref="privilege_pos_affiliate"/>
+
+            <field name="implied_ids"
+                   eval="[(4, ref('group_pos_affiliate_manager'))]"/>
+
+        </record>
+
+        <!-- Administrator -->
+
+        <record id="group_pos_affiliate_administrator"
+                model="res.groups">
+
+            <field name="name">Administrator</field>
+
+            <field name="sequence">40</field>
+
+            <field name="privilege_id"
+                   ref="privilege_pos_affiliate"/>
+
+            <field name="implied_ids"
+                   eval="[(4, ref('group_pos_affiliate_finance'))]"/>
+
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <record id="view_product_tag_list" model="ir.ui.view">
+        <field name="name">pos.affiliate.tag.list</field>
+        <field name="model">pos.affiliate.tag</field>
+        <field name="arch" type="xml">
+            <list class="wbl_premium_list">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_tag_form" model="ir.ui.view">
+        <field name="name">pos.affiliate.tag.form</field>
+        <field name="model">pos.affiliate.tag</field>
+        <field name="arch" type="xml">
+            <form class="wbl_premium_form">
+                <sheet class="wbl_premium_sheet">
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <div class="wbl-profile-titles">
+                                <h1><field name="name" placeholder="Tag Name..."/></h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wbl-form-grid">
+                        <div class="wbl-col" style="grid-column: 1 / -1;">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-tag"/> Tag Details</h3>
+                                <group>
+                                    <field name="color" widget="color_picker"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                    <field name="description"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_tag" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">pos.affiliate.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

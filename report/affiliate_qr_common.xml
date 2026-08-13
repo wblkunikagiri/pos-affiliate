@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <template id="affiliate_qr_content">
+        <!-- Dynamic values -->
+        <t t-set="is_2x7" t-value="label_format == '2x7'"/>
+        <t t-set="is_4x7" t-value="label_format == '4x7'"/>
+        <t t-set="is_4x12" t-value="label_format == '4x12'"/>
+        <t t-set="is_zpl" t-value="label_format == 'zpl'"/>
+
+        <t t-set="header_font"
+           t-value="'8pt' if is_2x7 else '7pt' if is_4x7 else '6pt' if is_4x12 else '10pt'"/>
+
+        <t t-set="name_font"
+           t-value="'12pt' if is_2x7 else '10pt' if is_4x7 else '8pt' if is_4x12 else '15pt'"/>
+
+        <t t-set="info_font"
+           t-value="'8pt' if is_2x7 else '7pt' if is_4x7 else '6pt' if is_4x12 else '10pt'"/>
+
+        <div t-attf-style="
+            width:100%;
+            height:{{ label_height }};
+            border:1px solid #555;
+            border-radius:3mm;
+            background:#fff;
+            overflow:hidden;
+            font-family:Arial,sans-serif;
+            box-sizing:border-box;">
+
+            <!-- HEADER -->
+            <div t-attf-style="
+                background:#1f4e79;
+                color:#fff;
+                text-align:center;
+                font-size:{{ header_font }};
+                font-weight:bold;
+                padding:1.2mm;
+                letter-spacing:1px;">
+                AFFILIATE QR
+            </div>
+            <!-- BODY -->
+            <div style="padding:2mm;">
+                <table style="width:100%;margin-bottom:1mm;">
+                    <tr>
+                        <td
+                                style="
+        font-weight:bold;
+        color:#111;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    "
+                                t-attf-style="font-size:{{ name_font }};">
+                            <t t-esc="lbl.name"/>
+                        </td>
+
+                        <td align="right">
+
+                            <span style="
+                                background:#4a86e8;
+                                color:white;
+                                padding:1px 4px;
+                                border-radius:10px;
+                                font-size:5pt;
+                                text-transform:uppercase;
+                                letter-spacing:0.4px;
+                                font-weight:bold;
+                            ">
+                                <t t-esc="lbl.affiliate_type"/>
+                            </span>
+
+                        </td>
+
+                    </tr>
+                </table>
+
+                <!-- QR Code  -->
+
+                <div style="text-align:center;">
+
+                    <img
+                            t-if="lbl.qr_code"
+                            t-att-src="image_data_uri(lbl.qr_code)"
+                            t-attf-style="
+    width:{{ qr_size }};
+    height:{{ qr_size }};
+    display:block;
+    margin:0 auto;
+    object-fit:contain;
+"/>
+
+                </div>
+
+                <!-- Referral -->
+
+                <div
+                        t-attf-style="
+        text-align:center;
+        font-size:{{ info_font }};
+        font-weight:bold;
+        color:#1f4e79;
+        margin-top:0.5mm;
+        margin-bottom:1mm;
+        letter-spacing:0.8px;
+    ">
+                    <t t-esc="lbl.referral_code"/>
+                </div>
+
+                <t t-if="not is_4x12">
+
+                    <table style="
+                        width:100%;
+                        margin-top:1mm;
+                        border-top:1px solid #ddd;
+                        padding-top:1mm;
+                    "
+                           t-attf-style="font-size:{{ info_font }};">
+
+                        <tr>
+                            <td style="
+    color:#222;
+    font-weight:600;
+">
+                                Phone
+                            </td>
+
+                            <td>
+                                <t t-esc="lbl.phone"/>
+                            </td>
+
+                        </tr>
+
+                        <t t-if="(is_2x7 or is_zpl) and lbl.email">
+
+                            <tr>
+
+                                <td style="font-weight:bold;color:#666;">
+                                    Email
+                                </td>
+
+                                <td style="
+    font-size:6pt;
+    color:#444;
+">
+                                    <t t-esc="(lbl.email[:25] + '...') if lbl.email and len(lbl.email) > 25 else lbl.email"/>
+                                </td>
+
+                            </tr>
+
+                        </t>
+
+                    </table>
+
+                </t>
+
+            </div>
+
+            <!-- Footer -->
+
+            <t t-if="is_2x7 or is_zpl">
+
+                <div style="
+                    border-top:1px dashed #bbb;
+                    padding:1mm;
+                    text-align:center;
+                    color:#777;
+                    font-size:6pt;
+                ">
+                    Scan QR to verify affiliate
+                </div>
+
+            </t>
+
+        </div>
+
+    </template>
+
+</odoo>

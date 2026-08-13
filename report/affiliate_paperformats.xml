@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data>
+        <!-- A4 Label Sheet (Used for 2x7, 4x7, 4x12) -->
+
+        <record id="paperformat_affiliate_label_sheet" model="report.paperformat">
+            <field name="name">Affiliate A4 Label Sheet</field>
+            <field name="default" eval="False"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+
+        <!-- Dymo Label -->
+
+        <record id="paperformat_affiliate_dymo" model="report.paperformat">
+            <field name="name">Affiliate Dymo Label</field>
+            <field name="default" eval="False"/>
+
+            <field name="format">custom</field>
+
+            <!-- 57mm x 32mm -->
+            <field name="page_width">57</field>
+            <field name="page_height">32</field>
+
+            <field name="orientation">Landscape</field>
+
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+
+        <!-- ZPL Preview -->
+
+        <record id="paperformat_affiliate_zpl" model="report.paperformat">
+            <field name="name">Affiliate ZPL Label</field>
+            <field name="default" eval="False"/>
+
+            <field name="format">custom</field>
+
+            <!-- 4 x 6 inch -->
+            <field name="page_width">102</field>
+            <field name="page_height">152</field>
+
+            <field name="orientation">Portrait</field>
+
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">203</field>
+        </record>
+
+    </data>
+</odoo>

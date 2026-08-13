@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+
+    <templates xml:space="preserve">
+         <t t-name="wbl_pos_affiliate.WalletControlButtons"
+            t-inherit="point_of_sale.ControlButtons"
+            t-inherit-mode="extension">
+
+        <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
+            <button t-if="showWalletButton"
+                    t-att-class="buttonClass"
+                    t-on-click="() => this.onClickWallet()">
+                <i class="fa fa-money me-1" role="img" aria-label="Wallet" title="Wallet"/>
+                Wallet
+            </button>
+        </xpath>
+
+    </t>
+
+    <t t-name="point_of_sale.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('customer-note')]" position="replace">
+            <li t-if="line.customer_note"
+                t-att-class="line.is_affiliate_fixed_discounted ? 'd-flex align-items-center' : ('customer-note w-100 rounded text-break bg-opacity-25' + (vals.isDisplay ? ' bg-warning text-warning p-2' : ''))"
+                t-att-style="line.is_affiliate_fixed_discounted ? 'font-size:0.85rem;line-height:1.3;color:#00A09D;background-color:rgba(0,160,157,0.08);border-radius:4px;padding:2px 6px;width:fit-content;' : ''">
+                <i t-att-class="line.is_affiliate_fixed_discounted ? 'fa fa-tag pe-1' : 'fa fa-sticky-note me-1'"
+                   t-att-style="line.is_affiliate_fixed_discounted ? 'font-size:0.8rem;color:#00A09D;' : ''"
+                   role="img" aria-label="Customer Note" title="Customer Note"/>
+                <t t-esc="line.customer_note" />
+            </li>
+        </xpath>
+    </t>
+    </templates>

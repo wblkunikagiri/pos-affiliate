@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <record id="res_config_settings_view_form_pos_affiliate" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.pos.affiliate</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form" position="inside">
+
+                <app string="POS Affiliate"
+                     name="wbl_pos_affiliate"
+                     logo="/wbl_pos_affiliate/static/description/icon.png"
+                     groups="wbl_pos_affiliate.group_pos_affiliate_administrator,point_of_sale.group_pos_manager">
+
+                    <!-- ==================== General ==================== -->
+                    <block title="General">
+
+                        <setting string="Allow Multiple Affiliates"
+                                 help="Allow more than one affiliate on a single POS order.">
+                            <field name="multiple_affiliate"/>
+                        </setting>
+
+                        <setting string="Affiliate Code Prefix"
+                                 help="Prefix for generated codes.">
+                            <field name="affiliate_code_prefix"/>
+                        </setting>
+
+                        <setting string="Generate Referral Code Manually"
+                                 help="If enabled, you must input the referral code manually.">
+                            <field name="manual_referral_code"/>
+                        </setting>
+
+                        <setting string="Generate Referral Code Automatically"
+                                 help="If enabled, referral code will be generated automatically.">
+                            <field name="auto_create_referral"/>
+                        </setting>
+
+                        <setting string="Default Commission Plan"
+                                 help="Applied when a new affiliate is created.">
+                            <field name="commission_plan"/>
+                        </setting>
+
+                        <setting string="Require Affiliate Approval"
+                                 help="Affiliates must be approved before use.">
+                            <field name="require_affiliate_approval"/>
+                        </setting>
+
+                        <setting string="Restrict Referral Code Reuse"
+                                 help="One Referral code must be used only once.">
+                            <field name="one_time_referral"/>
+                        </setting>
+
+                    </block>
+
+                    <!-- ==================== Commission ==================== -->
+                    <block title="Commission">
+
+                        <setting string="Commission Trigger"
+                                 help="When commission should be generated automatically.">
+                            <field name="commission_trigger"/>
+                        </setting>
+
+                        <setting string="Auto Approve Commission"
+                                 help="Skip manager approval.">
+                            <field name="auto_approve_commission"/>
+                        </setting>
+
+                        <setting string="Commission Calculation Base"
+                                 help="Base used for commission calculation.">
+                            <field name="commission_calculation_base"/>
+                        </setting>
+
+                    </block>
+
+                    <!-- ==================== Wallet ==================== -->
+                    <block title="Wallet">
+
+                        <setting string="Wallet Credit Method"
+                                 help="Automatic or manual wallet credit.">
+                            <field name="wallet_credit_method"/>
+                        </setting>
+
+                        <setting string="Minimum Wallet Balance"
+                                 help="Minimum wallet balance allowed.">
+                            <field name="minimum_wallet_balance"/>
+                        </setting>
+
+                        <setting string="Allow Negative Wallet"
+                                 help="Allow wallet balance below zero.">
+                            <field name="allow_negative_wallet"/>
+                        </setting>
+
+                        <setting string="Auto Create Wallet"
+                                 help="Automatically create a wallet when an affiliate is created.">
+                            <field name="auto_create_wallets"/>
+                        </setting>
+
+                    </block>
+
+                    <!-- ==================== Settlement ==================== -->
+                    <block title="Settlement">
+
+                        <setting string="Enable Settlement"
+                                 help="Enable payout requests.">
+                            <field name="enable_settlement"/>
+                        </setting>
+
+                         <setting string="Auto Generate Settlement"
+                                 help="Automatically generate settlements.">
+                            <field name="auto_generate_settlement"/>
+                        </setting>
+
+                        <setting string="Minimum Settlement"
+                                 help="Minimum withdrawal amount.">
+                            <field name="minimum_settlement"/>
+                        </setting>
+
+                        <setting string="Settlement Frequency"
+                                 help="Payout frequency.">
+                            <field name="settlement_frequency"/>
+                        </setting>
+
+
+                        <setting string="Settlement Journal"
+                                 help="Journal used for settlements.">
+                            <field name="settlement_journal"/>
+                        </setting>
+
+                        <setting string="Require Finance Approval"
+                                 help="Require finance approval before settlement.">
+                            <field name="require_finance_approval"/>
+                        </setting>
+
+
+                    </block>
+
+                    <!-- ==================== Email Notifications ==================== -->
+                    <block title="Email Notifications">
+
+                        <setting string="Notify Affiliate on Commission">
+                            <field name="notify_affiliate_on_commission"/>
+                        </setting>
+
+                        <setting string="Notify on Settlement">
+                            <field name="notify_on_settlement"/>
+                        </setting>
+
+                        <setting string="Notify on Payment">
+                            <field name="notify_on_payment"/>
+                        </setting>
+
+                        <setting string="Notify Wallet Credit">
+                            <field name="notify_wallet_credit"/>
+                        </setting>
+
+                        <setting string="Notify on Affiliate Created">
+                            <field name="notify_on_affiliate_created"/>
+                        </setting>
+
+                        <setting string="Notify on Achievement" help="Send an email when affiliate achieves a new badge">
+                            <field name="notify_on_achievement"/>
+                        </setting>
+
+                    </block>
+
+                </app>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

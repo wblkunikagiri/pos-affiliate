@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo noupdate="1">
+    <record id="product_affiliate_loyalty_discount" model="product.template">
+        <field name="name">Loyalty Discount</field>
+        <field name="type">service</field>
+        <field name="list_price">0.0</field>
+        <field name="available_in_pos">True</field>
+        <field name="sale_ok">False</field>
+        <field name="purchase_ok">False</field>
+    </record>
+</odoo>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <!-- ================= Dashboard ================= -->
+
+    <record id="action_affiliate_dashboard" model="ir.actions.act_window">
+        <field name="name">Affiliates</field>
+        <field name="res_model">pos.affiliate.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_pos_affiliate_client_dashboard" model="ir.actions.client">
+        <field name="name">Affiliate Dashboard</field>
+        <field name="tag">wbl_pos_affiliate.dashboard</field>
+    </record>
+
+    <!-- ================= Root ================= -->
+
+    <menuitem
+            id="menu_affiliate_root"
+            name="POS Affiliate"
+            sequence="50"
+            web_icon="wbl_pos_affiliate,static/description/icon.png"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_finance,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <!-- ================= Dashboard ================= -->
+
+    <menuitem
+            id="menu_affiliate_dashboard"
+            name="Dashboard"
+            parent="menu_affiliate_root"
+            action="action_pos_affiliate_client_dashboard"
+            sequence="1"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <!-- ================= Affiliates ================= -->
+
+    <menuitem
+            id="menu_affiliates"
+            name="Affiliates"
+            parent="menu_affiliate_root"
+            sequence="2"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <record id="action_affiliate_plan" model="ir.actions.act_window">
+        <field name="name">Affiliate Plan</field>
+        <field name="res_model">pos.affiliate.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No data to display
+            </p>
+            <p>
+                Try to add some records, or make sure that there is no
+                active filter in the search bar.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_affiliate_rule" model="ir.actions.act_window">
+        <field name="name">Affiliate Rules</field>
+        <field name="res_model">pos.affiliate.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pos_affiliate_rule_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No data to display
+            </p>
+            <p>
+                Try to add some records, or make sure that there is no
+                active filter in the search bar.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+            id="menu_pos_affiliate_partner"
+            name="Affiliate"
+            parent="menu_affiliates"
+            action="action_pos_affiliate_partner"
+            sequence="1"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <menuitem
+            id="menu_affiliates_plan"
+            name="Affiliate Plan"
+            parent="menu_affiliates"
+            action="action_affiliate_plan"
+            sequence="2"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <menuitem
+            id="menu_affiliate_rule"
+            name="Affiliate Rules"
+            parent="menu_affiliates"
+            action="action_affiliate_rule"
+            sequence="3"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <!-- ================= Commission ================= -->
+
+    <menuitem
+            id="menu_affiliate_commission_root"
+            name="Commission"
+            parent="menu_affiliate_root"
+            sequence="3"
+            groups="wbl_pos_affiliate.group_pos_affiliate_finance,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <menuitem
+            id="menu_affiliate_commission"
+            name="Commission"
+            parent="menu_affiliate_commission_root"
+            action="action_affiliate_commission"
+            sequence="1"
+            groups="wbl_pos_affiliate.group_pos_affiliate_finance,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <menuitem
+            id="menu_affiliate_wallet"
+            name="Affiliate Wallet"
+            parent="menu_affiliate_commission_root"
+            action="action_affiliate_wallet"
+            sequence="2"
+            groups="wbl_pos_affiliate.group_pos_affiliate_finance,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <!-- ================= Settlement ================= -->
+
+    <menuitem
+            id="menu_affiliates_settlement"
+            name="Settlement"
+            parent="menu_affiliate_root"
+            action="action_affiliate_settlement"
+            sequence="3"
+            groups="wbl_pos_affiliate.group_pos_affiliate_manager,wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <!-- ================= Configuration ================= -->
+
+    <menuitem
+            id="menu_configuration"
+            name="Configuration"
+            parent="menu_affiliate_root"
+            sequence="4"
+            groups="wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <record id="action_affiliate_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'wbl_pos_affiliate', 'bin_size': False}</field>
+    </record>
+
+    <!-- ================= Badge ================= -->
+
+    <menuitem
+            id="menu_affiliate_badge"
+            name="Affiliate Badges"
+            parent="menu_configuration"
+            action="action_affiliate_badge"
+            sequence="1"
+            groups="wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+    <menuitem
+            id="menu_configuration_settings"
+            name="Settings"
+            parent="menu_configuration"
+            action="action_affiliate_settings"
+            sequence="3"
+            groups="wbl_pos_affiliate.group_pos_affiliate_administrator"/>
+
+</odoo>

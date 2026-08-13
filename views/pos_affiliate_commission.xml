@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <!-- List View -->
+    <record id="view_pos_affiliate_commission_list" model="ir.ui.view">
+        <field name="name">pos.affiliate.commission.list</field>
+        <field name="model">pos.affiliate.commission</field>
+        <field name="arch" type="xml">
+            <list class="wbl_premium_list">
+                <field name="affiliate_id"/>
+                <field name="order_id"/>
+                <field name="customer_id"/>
+                <field name="plan_id" optional="hide"/>
+                <field name="rule_id" optional="hide"/>
+                <field name="sale_amount" widget="monetary" decoration-info="1"/>
+                <field name="commission_amount" widget="monetary" decoration-success="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View  -->
+    <record id="view_pos_affiliate_commission_form" model="ir.ui.view">
+        <field name="name">pos.affiliate.commission.form</field>
+        <field name="model">pos.affiliate.commission</field>
+        <field name="arch" type="xml">
+            <form string="Affiliate Commission" class="wbl_premium_form">
+                <header class="wbl_premium_header">
+                    <button name="action_set_pending" string="Mark as Pending" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_set_approved" string="Approve" type="object" class="btn-primary" invisible="state != 'pending'"/>
+                    <button
+                            name="action_credit_wallet"
+                            type="object"
+                            string="Credit Wallet"
+                            class="btn-primary"
+                            invisible="wallet_credited or state != 'approved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,active"/>
+                </header>
+                <sheet class="wbl_premium_sheet">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_wallet" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="wallet_balance" widget="statinfo" string="Wallet"/>
+                        </button>
+                    </div>
+                    <!-- Top Profile Dashboard -->
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <div class="wbl-profile-titles">
+                                <h1>Commission Record</h1>
+                                <div class="wbl-profile-subtitle mt-2">
+                                    <span class="wbl-badge-type"><field name="affiliate_id"/></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini KPIs in Header -->
+                        <div class="wbl-profile-kpis">
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-info"><field name="sale_amount" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label">Sale Amount</div>
+                            </div>
+                            <div class="wbl-kpi-box" style="background-color: var(--wbl-bg-light);">
+                                <div class="wbl-kpi-val text-success" style="font-size: 2rem;"><field name="commission_amount" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label text-success">Commission</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wbl-form-grid">
+                        <div class="wbl-col">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-shopping-cart"/> Order Details</h3>
+                                <group>
+                                    <field name="order_id"/>
+                                    <field name="customer_id"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="wbl-col">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-cogs"/> Rule Configuration</h3>
+                                <group>
+                                    <field name="plan_id"/>
+                                    <field name="rule_id"/>
+                                    <field name="sale_amount"/>
+                                    <field name="commission_amount"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Search View  -->
+
+    <record id="view_pos_affiliate_commission_search" model="ir.ui.view">
+        <field name="name">pos.affiliate.commission.search</field>
+        <field name="model">pos.affiliate.commission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="affiliate_id"/>
+                <field name="order_id"/>
+                <field name="customer_id"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_affiliate_commission" model="ir.actions.act_window">
+        <field name="search_view_id" ref="view_pos_affiliate_commission_search"/>
+        <field name="name">Commission</field>
+        <field name="res_model">pos.affiliate.commission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

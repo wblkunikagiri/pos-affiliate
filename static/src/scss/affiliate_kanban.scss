@@ -1,0 +1,382 @@
+/* Premium Affiliate Kanban & Form Styling - Dribbble SaaS Aesthetic */
+
+/* Variables */
+:root {
+    --wbl-primary: #6366F1;
+    --wbl-bg-card: #F7F8FA;
+    --wbl-bg-light: #E8ECF8;
+    --wbl-bg-page: #EBEDF2;
+    --wbl-bg-muted: #E5E7EB;
+    --wbl-radius: 24px;
+    --wbl-shadow: 0 12px 32px rgba(0,0,0,0.05);
+}
+
+/* KANBAN VIEW */
+.wbl_premium_kanban {
+    background-color: var(--wbl-bg-page);
+    padding: 24px !important;
+
+    .o_kanban_record.wbl_premium_card {
+        border-radius: var(--wbl-radius);
+        border: none;
+        box-shadow: var(--wbl-shadow);
+        background: var(--wbl-bg-card);
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            
+            .wbl-badge {
+                padding: 4px 12px;
+                border-radius: 12px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                &.wbl-bg-success { background: #ECFDF5; color: #10B981; }
+                &.wbl-bg-primary { background: #EEF2FF; color: #4F46E5; }
+                &.wbl-bg-warning { background: #FFF7ED; color: #F59E0B; }
+            }
+            .wbl-dropdown i { color: #9CA3AF; cursor: pointer; }
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            
+            .wbl-avatar {
+                img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #EEF0F5; }
+            }
+            
+            .affiliate-name { font-size: 1.15rem; color: #111827; margin-top: 12px; }
+            .affiliate-code { font-size: 0.85rem; }
+            
+            .affiliate-stats {
+                display: flex;
+                gap: 24px;
+                margin-top: 20px;
+                background: #F5F6FA;
+                padding: 12px 24px;
+                border-radius: 16px;
+                
+                .stat-box {
+                    .stat-val { font-size: 1.1rem; font-weight: 700; color: #111827; }
+                    .stat-label { font-size: 0.75rem; color: #6B7280; text-transform: uppercase; }
+                }
+            }
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px dashed #EEF0F5;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #6B7280;
+            
+            i { margin-right: 4px; color: #9CA3AF; }
+        }
+    }
+}
+
+/* FORM VIEW */
+.wbl_premium_form {
+    background-color: var(--wbl-bg-page) !important;
+
+    .wbl_premium_header {
+        background: transparent;
+        border: none;
+        padding: 16px 24px;
+        margin-bottom: -10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        .btn-primary { border-radius: 20px; padding: 6px 16px; }
+        .btn-success { border-radius: 20px; padding: 6px 16px; background: #10B981; border: none; }
+        .btn-secondary { border-radius: 20px; padding: 6px 16px; background: var(--wbl-bg-card); border: 1px solid var(--wbl-bg-muted); color: #374151; }
+    }
+
+    .o_form_sheet {
+        min-height: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .wbl_premium_sheet {
+        width: 100% !important;
+        max-width: 1140px !important;
+        margin: 0 auto !important;
+        border-radius: var(--wbl-radius) !important;
+        border: none !important;
+        box-shadow: var(--wbl-shadow) !important;
+        background: var(--wbl-bg-card) !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        padding-bottom: 24px !important;
+
+        .wbl-profile-dashboard {
+            background: linear-gradient(135deg, var(--wbl-bg-light) 0%, var(--wbl-bg-page) 100%);
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--wbl-bg-muted);
+
+            .wbl-profile-left {
+                display: flex;
+                align-items: center;
+                gap: 32px;
+                
+                .wbl-avatar-lg {
+                    img { width: 120px; height: 120px; border-radius: 30px; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+                    &.frame-gold img { border: 4px solid #FFD700 !important; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5) !important; }
+                    &.frame-silver img { border: 4px solid #C0C0C0 !important; box-shadow: 0 0 25px rgba(192, 192, 192, 0.5) !important; }
+                    &.frame-bronze img { border: 4px solid #CD7F32 !important; box-shadow: 0 0 25px rgba(205, 127, 50, 0.5) !important; }
+                    &.frame-platinum img { border: 4px solid #E5E4E2 !important; box-shadow: 0 0 25px rgba(229, 228, 226, 0.5) !important; }
+                    &.frame-diamond img { border: 4px solid #B9F2FF !important; box-shadow: 0 0 25px rgba(185, 242, 255, 0.5) !important; }
+                }
+                
+                .wbl-profile-titles {
+                    h1 { font-size: 2.2rem; font-weight: 700; color: #111827; margin: 0 0 8px 0; }
+                    .wbl-profile-subtitle {
+                        display: flex; align-items: center; color: #6B7280; font-size: 1rem;
+                        .wbl-badge-type { background: #F3F4F6; padding: 4px 12px; border-radius: 12px; font-weight: 600; color: #D6A841; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+                    }
+                }
+            }
+            
+            .wbl-profile-kpis {
+                display: flex; gap: 24px;
+                .wbl-kpi-box {
+                    background: #F3F4F6; padding: 20px 24px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+                    text-align: center; min-width: 140px;
+                    .wbl-kpi-val { font-size: 1.5rem; font-weight: 700; color: #111827; margin-bottom: 4px; }
+                    .wbl-kpi-label { font-size: 0.8rem; color: #6B7280; text-transform: uppercase; font-weight: 600; }
+                }
+            }
+        }
+
+        /* Reward KPI Cards */
+        .wbl-reward-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 24px 40px 0 40px;
+
+            .wbl-reward-kpi-card {
+                background: #F3F4F6;
+                border: 1px solid var(--wbl-bg-muted);
+                border-radius: 20px;
+                padding: 20px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+
+                .wbl-reward-kpi-icon {
+                    flex-shrink: 0;
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.2rem;
+
+                    &.wbl-icon-purple { background: #EDE9FE; color: #8B5CF6; }
+                    &.wbl-icon-green { background: #D1FAE5; color: #10B981; }
+                    &.wbl-icon-pink { background: #FBCFE8; color: #DB2777; }
+                    &.wbl-icon-blue { background: #DBEAFE; color: #3B82F6; }
+                }
+
+                .wbl-reward-kpi-content {
+                    min-width: 0;
+
+                    .wbl-reward-kpi-value {
+                        font-size: 1.4rem;
+                        font-weight: 700;
+                        color: #111827;
+                        line-height: 1.2;
+                    }
+                    .wbl-reward-kpi-label {
+                        font-size: 0.9rem;
+                        color: #374151;
+                        font-weight: 500;
+                        margin-top: 2px;
+                    }
+                    .wbl-reward-kpi-sub {
+                        font-size: 0.78rem;
+                        color: #9CA3AF;
+                        margin-top: 2px;
+                    }
+                }
+            }
+
+            @media (max-width: 992px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Form Grid Body */
+        .wbl-form-grid {
+            display: grid;
+            grid-template-columns: 4fr 6fr;
+            grid-auto-rows: min-content;
+            align-items: start;
+            gap: 24px;
+            padding: 32px 40px;
+
+            .wbl-card {
+                background: #F3F4F6;
+                border: 1px solid var(--wbl-bg-muted);
+                border-radius: 20px;
+                padding: 24px;
+                margin-bottom: 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+
+                .wbl-card-title {
+                    font-size: 1.1rem; color: #111827; font-weight: 600; margin-bottom: 20px;
+                    display: flex; align-items: center; gap: 8px;
+                    i { color: #9CA3AF; }
+                }
+
+                table.o_group { margin-bottom: 0; }
+            }
+        }
+
+        /* Notebook */
+        .wbl_premium_notebook {
+            padding: 0 40px 40px;
+            .nav-tabs { border-bottom: 2px solid var(--wbl-bg-muted); }
+            .nav-link { color: #6B7280; font-weight: 600; border: none; padding: 12px 24px; margin-bottom: -2px; }
+            .nav-link.active { color: #4F46E5; border-bottom: 2px solid #6366F1; background: transparent; }
+        }
+    }
+}
+
+/* LIST / TREE VIEW */
+.wbl_premium_list {
+    background-color: var(--wbl-bg-card);
+    border-radius: var(--wbl-radius);
+    box-shadow: var(--wbl-shadow);
+    margin: 24px;
+    padding: 12px;
+    border: none;
+
+    thead {
+        background-color: #F5F6FA !important;
+        th {
+            color: #6B7280 !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            padding: 16px 24px !important;
+            border-bottom: 1px solid #EEF0F5 !important;
+        }
+    }
+
+    tbody {
+        tr.o_data_row {
+            transition: all 0.2s ease;
+            &:hover {
+                background-color: #EEF0F5 !important;
+            }
+            td {
+                padding: 16px 24px !important;
+                border-bottom: 1px solid #EEF0F5 !important;
+                vertical-align: middle;
+                color: #111827;
+                font-size: 0.95rem;
+            }
+            &:last-child td {
+                border-bottom: none !important;
+            }
+        }
+        tr:not(.o_data_row) {
+            background-color: transparent !important;
+            td {
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    }
+
+    tfoot {
+        background-color: transparent !important;
+        td {
+            border: none !important;
+            padding: 12px 24px !important;
+            color: #111827;
+            font-weight: 600;
+        }
+    }
+
+    /* Badges in lists */
+    .badge {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+}
+
+/* Badge Kanban inside Form View */
+.wbl-badges-list-wrapper {
+    .o_kanban_renderer {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 16px !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        background: transparent !important;
+
+        .o_kanban_record {
+            width: auto !important;
+            flex: 0 0 auto !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+    }
+}
+
+details.wbl-badges-details > summary {
+    list-style: none;
+}
+details.wbl-badges-details > summary::-webkit-details-marker {
+    display: none;
+}
+details.wbl-badges-details[open] > summary .wbl-view-all {
+    display: none !important;
+}
+details.wbl-badges-details[open] > summary .wbl-hide-all {
+    display: inline !important;
+}
+.wbl-unachieved-container {
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+}

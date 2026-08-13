@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+
+    <templates id="template" xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.SettlementPopup">
+        <Dialog
+                title="'Settlement'"
+                size="'md'">
+            <div class="p-3">
+
+                <!-- Affiliate -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Affiliate
+                    </label>
+                    <select class="form-select"
+                            t-model="state.affiliate_id">
+                        <option value="">Select Affiliate</option>
+
+                        <t t-foreach="state.affiliates"
+                           t-as="affiliate"
+                           t-key="affiliate.id">
+
+                            <option t-att-value="affiliate.id">
+                                <t t-esc="affiliate.name"/>
+                            </option>
+
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Wallet Balance -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Wallet Balance
+                    </label>
+
+                    <input
+                            class="form-control"
+                            readonly="readonly"
+                            t-att-value="walletBalance"/>
+                </div>
+
+                <!-- Settlement Amount -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Settlement Amount
+                    </label>
+
+                    <input
+                            type="number"
+                            min="0"
+                            class="form-control"
+                            t-model="state.amount"/>
+                </div>
+
+                <!-- Remark -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Remark
+                    </label>
+
+                    <textarea
+                            rows="3"
+                            class="form-control"
+                            t-model="state.remark"/>
+                </div>
+
+            </div>
+
+            <t t-set-slot="footer">
+
+                <button
+                        class="btn btn-secondary"
+                        t-on-click="close">
+
+                    Cancel
+
+                </button>
+
+                <button
+                        class="btn btn-primary"
+                        t-att-disabled="state.saving"
+                        t-on-click="confirmSettlement">
+
+                    Confirm Settlement
+
+                </button>
+
+            </t>
+
+        </Dialog>
+    </t>
+
+</templates>

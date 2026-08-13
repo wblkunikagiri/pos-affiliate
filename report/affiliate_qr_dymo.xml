@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <template id="report_affiliate_qr_dymo">
+        <t t-call="web.html_container">
+            <div class="page">
+                <t t-foreach="docs" t-as="lbl">
+                    <t t-foreach="range(copies)" t-as="i">
+                        <t t-call="wbl_pos_affiliate.affiliate_qr_content"/>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.OrderDisplay" t-inherit-mode="extension">
+        <xpath expr="//div[@class='order-summary d-flex flex-column gap-1 p-2 border-bottom fw-bolder lh-sm']/div[.//span[text()='Subtotal']]" position="after">
+            <div t-if="hasAffiliateDiscount" class="tax-info subentry d-flex justify-content-between w-100 fs-6 text-muted affiliate-discount-row">
+                <span>Discount</span>
+                <span t-esc="currencyDisplayAffiliateDiscount" class="affiliate-discount"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

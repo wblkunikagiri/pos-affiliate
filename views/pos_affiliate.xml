@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <!-- List View -->
+
+    <record id="view_pos_affiliate_partner_list" model="ir.ui.view">
+        <field name="name">pos.affiliate.partner.list</field>
+        <field name="model">pos.affiliate.partner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="image"
+                       widget="image"
+                       options="{'size': [40, 40], 'preview_image': 'image'}"
+                       class="rounded-circle"/>
+                <field name="name"/>
+                <field name="affiliate_type"/>
+                <field name="email" widget="email"/>
+                <field name="phone" widget="phone"/>
+                <field name="partner_id"/>
+                <field name="wallet_balance"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_pos_affiliate_partner_kanban" model="ir.ui.view">
+        <field name="name">pos.affiliate.partner.kanban</field>
+        <field name="model">pos.affiliate.partner</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile wbl_premium_kanban" sample="1">
+
+                <field name="image"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="affiliate_type"/>
+                <field name="partner_id"/>
+                <field name="company_id"/>
+                <field name="joining_date"/>
+                <field name="wallet_balance"/>
+                <field name="state"/>
+                <field name="referral_code"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="o_kanban_record wbl_premium_card">
+                            <div class="card-header">
+                                <div class="badge-container">
+                                    <span t-attf-class="wbl-badge #{record.state.raw_value === 'approved' ? 'wbl-bg-success' : record.state.raw_value === 'active' ? 'wbl-bg-primary' : 'wbl-bg-warning'}">
+                                        <field name="state"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="avatar-container">
+                                    <field name="image" widget="image" class="wbl-avatar" options="{'preview_image': 'image'}"/>
+                                </div>
+                                <div class="affiliate-name">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="affiliate-code text-muted">
+                                    Code: <field name="referral_code"/>
+                                </div>
+                                
+                                <div class="affiliate-stats">
+                                    <div class="stat-box">
+                                        <div class="stat-val"><field name="wallet_balance" widget="monetary"/></div>
+                                        <div class="stat-label">Wallet</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="stat-val" style="text-transform: capitalize;"><field name="affiliate_type"/></div>
+                                        <div class="stat-label">Type</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="contact-info">
+                                    <t t-if="record.email.raw_value"><i class="fa fa-envelope"/> <field name="email"/></t>
+                                    <t t-if="record.phone.raw_value" style="margin-left: 10px;"><i class="fa fa-phone"/> <field name="phone"/></t>
+                                </div>
+                                <div class="join-date text-muted" title="Joining Date">
+                                    <i class="fa fa-calendar"/> <field name="joining_date"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- Form View -->
+
+    <record id="view_pos_affiliate_partner_form" model="ir.ui.view">
+        <field name="name">pos.affiliate.partner.form</field>
+        <field name="model">pos.affiliate.partner</field>
+        <field name="arch" type="xml">
+            <form string="Affiliate Partner" class="wbl_premium_form">
+                <header class="wbl_premium_header">
+                    <button name="action_set_pending" type="object" string="Mark as Pending" class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_set_active" type="object" string="Mark as Active" class="btn-primary" invisible="state != 'pending'"/>
+                    <button name="action_set_approved" type="object" string="Approve" class="btn-success" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,active,approved"/>
+                </header>
+
+                <sheet class="wbl_premium_sheet">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_wallet" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="wallet_balance" widget="statinfo" string="Wallet"/>
+                        </button>
+                        <button name="action_view_settlements" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="settlement_count" widget="statinfo" string="Settlements"/>
+                        </button>
+                        <button name="action_view_commissions" type="object" class="oe_stat_button" icon="fa-percent">
+                            <field name="commission_count" widget="statinfo" string="Commissions"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Active" bg_color="bg-success" invisible="state != 'active'"/>
+                    <field name="currency_id" invisible="1"/>
+
+                    <!-- Top Profile Dashboard -->
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <field name="top_badge_name" invisible="1"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg" options="{'size':[120,120]}" invisible="top_badge_name in ['gold', 'silver', 'bronze', 'platinum', 'diamond']"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg frame-gold" options="{'size':[120,120]}" invisible="top_badge_name != 'gold'"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg frame-silver" options="{'size':[120,120]}" invisible="top_badge_name != 'silver'"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg frame-bronze" options="{'size':[120,120]}" invisible="top_badge_name != 'bronze'"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg frame-platinum" options="{'size':[120,120]}" invisible="top_badge_name != 'platinum'"/>
+                            <field name="image" widget="image" class="wbl-avatar-lg frame-diamond" options="{'size':[120,120]}" invisible="top_badge_name != 'diamond'"/>
+
+                            <div class="wbl-profile-titles">
+                                <h1><field name="name" placeholder="Affiliate Name"/></h1>
+                                <div class="wbl-profile-subtitle">
+                                    <field name="affiliate_type" class="wbl-badge-type" readonly="1"/>
+                                    <span class="mx-2">•</span>
+                                    Code: <strong><field name="referral_code" readonly="1"/></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini KPIs in Header -->
+                        <div class="wbl-profile-kpis">
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-primary"><field name="wallet_balance" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label">Wallet Balance</div>
+                            </div>
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val"><field name="joining_date" readonly="1"/></div>
+                                <div class="wbl-kpi-label">Join Date</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reward KPI Cards -->
+                    <div class="wbl-reward-kpis">
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-purple"><i class="fa fa-trophy"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="total_earnings" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Total Earnings</div>
+                                <div class="wbl-reward-kpi-sub">All time</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-green"><i class="fa fa-certificate"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="badge_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Badge Rewards</div>
+                                <div class="wbl-reward-kpi-sub">From <field name="badge_reward_count" readonly="1"/> Badges</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-pink"><i class="fa fa-birthday-cake"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="birthday_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Birthday Rewards</div>
+                                <div class="wbl-reward-kpi-sub">Total Earned</div>
+                            </div>
+                        </div>
+                        <div class="wbl-reward-kpi-card">
+                            <div class="wbl-reward-kpi-icon wbl-icon-blue"><i class="fa fa-calendar"/></div>
+                            <div class="wbl-reward-kpi-content">
+                                <div class="wbl-reward-kpi-value"><field name="anniversary_reward_amount" widget="monetary" readonly="1"/></div>
+                                <div class="wbl-reward-kpi-label">Anniversary Rewards</div>
+                                <div class="wbl-reward-kpi-sub">Total Earned</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="wbl-form-grid">
+                        
+                        <!-- Left Column -->
+                        <div class="wbl-col">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-user-circle-o"/> Basic Information</h3>
+                                <group>
+                                    <field name="partner_id" context="{'default_is_company': False}"/>
+                                    <field name="email" widget="email"/>
+                                    <field name="phone" widget="phone"/>
+                                    <field name="birthday" widget="date"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </div>
+                            
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-cog"/> Affiliate Settings</h3>
+                                <group>
+                                    <field name="plan_id"/>
+                                    <field name="affiliate_type"/>
+                                    <field name="is_manual_referral_code" invisible="1"/>
+                                    <field name="referral_code" placeholder="Enter custom code" invisible="not is_manual_referral_code"/>
+                                </group>
+                            </div>
+                            
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-file-text-o"/> Description</h3>
+                                <field name="description" nolabel="1" placeholder="Add affiliate description or notes here..."/>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="wbl-col">
+                            <div class="wbl-card text-center">
+                                <h3 class="wbl-card-title text-start"><i class="fa fa-qrcode"/> Referral QR</h3>
+                                <div class="wbl-qr-container my-3">
+                                    <field name="qr_code" widget="image" readonly="1" nolabel="1" invisible="not qr_code" options="{'size':[180,180]}" class="shadow-sm rounded border"/>
+                                    <div invisible="qr_code" class="text-muted p-4 bg-light rounded border border-dashed">No QR Code Generated</div>
+                                </div>
+                                <button name="action_generate_qr" type="object" string="Generate QR" class="btn btn-primary" style="border-radius: 8px; padding: 8px 24px;" icon="fa-qrcode" invisible="qr_code"/>
+                            </div>
+
+                            <div class="wbl-card">
+                                <field name="achievements_html" widget="html" sanitize="False" nolabel="1"/>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+
+    <record id="view_pos_affiliate_partner_search" model="ir.ui.view">
+        <field name="name">pos.affiliate.partner.search</field>
+        <field name="model">pos.affiliate.partner</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <field name="name"/>
+                <field name="partner_id"/>
+
+                <separator/>
+
+                <filter name="customer"
+                        string="Customer"
+                        domain="[('affiliate_type','=','customer')]"/>
+
+                <filter name="employee"
+                        string="Employee"
+                        domain="[('affiliate_type','=','employee')]"/>
+
+                <filter name="vendor"
+                        string="Vendor"
+                        domain="[('affiliate_type','=','vendor')]"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+
+    <record id="action_pos_affiliate_partner" model="ir.actions.act_window">
+        <field name="name">Affiliate Partners</field>
+        <field name="res_model">pos.affiliate.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id"
+               ref="view_pos_affiliate_partner_search"/>
+    </record>
+
+    <!-- Sequence -->
+
+    <record id="seq_pos_affiliate_partner" model="ir.sequence">
+        <field name="name">Affiliate Referral</field>
+        <field name="code">pos.affiliate.partner</field>
+        <field name="prefix">AFF-</field>
+        <field name="padding">5</field>
+    </record>
+
+
+</odoo>

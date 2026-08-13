@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dymo: one small continuous-roll label per page (~89x36mm, see the
+         "Affiliate Label Dymo" paperformat in report.xml). This is a
+         genuinely different physical size, not just a re-scaled card. -->
+    <template id="report_affiliate_label_dymo">
+        <t t-call="web.html_container">
+            <style>
+                .aff-dymo-page {
+                    width: 100%;
+                    height: 100%;
+                    padding: 2mm;
+                    font-family: 'Helvetica Neue', Arial, sans-serif;
+                }
+                .aff-dymo-head-table { width: 100%; border-collapse: collapse; }
+                .aff-dymo-head-table td { padding: 0; vertical-align: middle; }
+                .aff-dymo-name {
+                    font-size: 10px;
+                    font-weight: bold;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    max-width: 100%;
+                }
+                .aff-dymo-type {
+                    font-size: 6px;
+                    text-transform: uppercase;
+                    color: #666666;
+                    text-align: right;
+                    white-space: nowrap;
+                }
+                .aff-dymo-contact { font-size: 7px; color: #333333; margin-top: 2px; }
+                .aff-dymo-ref { font-size: 7px; color: #333333; }
+                .aff-dymo-barcode { display: block; margin-top: 2px; max-width: 100%; height: 9mm; }
+            </style>
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="range(copies)" t-as="i">
+                    <div class="page aff-dymo-page">
+                        <table class="aff-dymo-head-table">
+                            <tr>
+                                <td class="aff-dymo-name"><t t-esc="o.name"/></td>
+                                <td class="aff-dymo-type">
+                                    <t t-esc="dict(o._fields['affiliate_type'].selection).get(o.affiliate_type, o.affiliate_type)"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="aff-dymo-contact">
+                            <t t-esc="o.phone or '-'"/> &#183; <t t-esc="o.email or '-'"/>
+                        </div>
+                        <div class="aff-dymo-ref">
+                            Ref: <t t-esc="o.referral_code or '-'"/>
+                        </div>
+                        <img t-if="extra_content == 'barcode' and o.barcode_image"
+                             t-att-src="'data:image/png;base64,%s' % (o.barcode_image.decode('utf-8') if isinstance(o.barcode_image, bytes) else o.barcode_image)"
+                             class="aff-dymo-barcode"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

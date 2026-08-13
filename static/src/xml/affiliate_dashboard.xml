@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates xml:space="preserve">
+    <t t-name="wbl_pos_affiliate.Dashboard" owl="1">
+        <div class="pos-affiliate-dashboard">
+            <div class="dashboard-wrapper">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                <div class="sidebar-header">
+                    <h2><i class="fa fa-users"></i> POS Affiliate</h2>
+                </div>
+                <div class="sidebar-menu">
+                    <div class="menu-label">Main</div>
+                    <a class="menu-item active"><i class="fa fa-th-large"></i> Dashboard</a>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_pos_affiliate_partner')"><i class="fa fa-users"></i> Affiliates</a>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_plan')"><i class="fa fa-tags"></i> Affiliate Plans</a>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_rule')"><i class="fa fa-gavel"></i> Affiliate Rules</a>
+
+                    <div class="menu-label">Finance &amp; Sales</div>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_wallet')"><i class="fa fa-google-wallet"></i> Wallet</a>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_commission')"><i class="fa fa-money"></i> Commission</a>
+
+                    <div class="menu-label">Configuration</div>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_badge')"><i class="fa fa-certificate"/>Badges</a>
+                    <a class="menu-item" t-on-click="() => this.openAction('action_affiliate_settings')"><i class="fa fa-cog"></i> Settings</a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Header -->
+                <header class="dashboard-header">
+                    <div class="header-left">
+                        <div class="breadcrumb">
+                            Dashboard / <span>Overview</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Body -->
+                <div class="dashboard-body">
+
+                    <div class="page-header">
+                        <div class="page-title" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                            <h1 style="margin: 0;">Affiliate Overview</h1>
+                            <div class="search-bar" style="display: flex; align-items: center; background-color: white; padding: 10px 16px; border-radius: 10px;">
+                                <i class="fa fa-search" style="color: var(--text-muted);"></i>
+                                <input type="text" placeholder="Search Affiliates &amp; Customers" t-on-keyup="onSearch" style="border: none; background: transparent; outline: none; margin-left: 10px; font-family: inherit; font-size: 0.9rem;"/>
+                            </div>
+                        </div>
+                        <div class="actions-group">
+                            <select class="btn btn-outline" t-on-change="onFilterChange" t-model="state.filter">
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="last_7_days">Last 7 Days</option>
+                                <option value="last_30_days">Last 30 Days</option>
+                                <option value="last_90_days">Last 90 Days</option>
+                                <option value="this_month">This Month</option>
+                                <option value="last_month">Last Month</option>
+                                <option value="this_year">This Year</option>
+                            </select>
+                            <button class="btn btn-primary" t-on-click="loadData"><i class="fa fa-refresh"></i> Refresh</button>
+                        </div>
+                    </div>
+
+                    <div t-if="state.isLoading" class="text-center p-5"><i class="fa fa-spin fa-spinner fa-3x"></i></div>
+
+                    <div t-else="">
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_pos_affiliate_partner')">
+                                <div class="kpi-header"><span class="kpi-title">Total Affiliates</span><div class="kpi-icon blue"><i class="fa fa-users"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.total_affiliates"/></div></div>
+                                <div class="kpi-footer">View all affiliates <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_pos_affiliate_partner')">
+                                <div class="kpi-header"><span class="kpi-title">Active Affiliates</span><div class="kpi-icon green"><i class="fa fa-check"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.active_affiliates"/></div></div>
+                                <div class="kpi-footer" style="color:var(--success);">View active <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_affiliate_commission')">
+                                <div class="kpi-header"><span class="kpi-title">Pending Comm.</span><div class="kpi-icon orange"><i class="fa fa-hourglass-half"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.pending_commission"/></div></div>
+                                <div class="kpi-footer" style="color:var(--warning);">View pending <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_affiliate_commission')">
+                                <div class="kpi-header"><span class="kpi-title">Paid Comm.</span><div class="kpi-icon green"><i class="fa fa-money"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.paid_commission"/></div></div>
+                                <div class="kpi-footer" style="color:var(--success);">View paid <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_affiliate_wallet')">
+                                <div class="kpi-header"><span class="kpi-title">Wallet Balance</span><div class="kpi-icon blue"><i class="fa fa-google-wallet"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.wallet_balance"/></div></div>
+                                <div class="kpi-footer">View wallet <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_affiliate_commission')">
+                                <div class="kpi-header"><span class="kpi-title">Total Sales</span><div class="kpi-icon purple"><i class="fa fa-line-chart"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.total_sales"/></div></div>
+                                <div class="kpi-footer" style="color:var(--purple);">View sales <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                            <div class="kpi-card" style="cursor:pointer;" t-on-click="() => this.openAction('action_affiliate_commission')">
+                                <div class="kpi-header"><span class="kpi-title">Comm. Generated</span><div class="kpi-icon green"><i class="fa fa-star"></i></div></div>
+                                <div class="kpi-body"><div class="kpi-value"><t t-esc="state.kpi.total_comm_generated"/></div></div>
+                                <div class="kpi-footer" style="color:var(--success);">View commissions <i class="fa fa-arrow-right" style="font-size:0.7rem;"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="charts-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Monthly Sales</h3></div>
+                                <div t-if="state.charts.monthly_sales?.has_data" class="chart-container"><canvas t-ref="chart_monthly_sales"></canvas></div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-line-chart fa-3x mb-2" style="opacity:0.2;"></i><br/>No Sales Data Available</div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Commission Distribution</h3></div>
+                                <div t-if="state.charts.status?.has_data" class="chart-container"><canvas t-ref="chart_status"></canvas></div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-pie-chart fa-3x mb-2" style="opacity:0.2;"></i><br/>No Commission Generated Yet</div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Affiliate Growth</h3></div>
+                                <div t-if="state.charts.growth?.has_data" class="chart-container"><canvas t-ref="chart_growth"></canvas></div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-users fa-3x mb-2" style="opacity:0.2;"></i><br/>No Affiliate Activity</div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Affiliate Types</h3></div>
+                                <div t-if="state.charts.distribution?.has_data and state.charts.distribution?.active_points > 1" class="chart-container"><canvas t-ref="chart_distribution"></canvas></div>
+                                <div t-elif="state.charts.distribution?.has_data and state.charts.distribution?.active_points == 1" class="text-center p-5">
+                                    <div style="font-size: 3rem; color: var(--primary); font-weight: bold;"><t t-esc="state.charts.distribution.data[0]"/></div>
+                                    <div class="text-muted">Total <b><t t-esc="state.charts.distribution.labels[0]"/></b> affiliates</div>
+                                </div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-tags fa-3x mb-2" style="opacity:0.2;"></i><br/>No Types Configured</div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Commission Over Time</h3></div>
+                                <div t-if="state.charts.monthly_comm?.has_data" class="chart-container"><canvas t-ref="chart_monthly_comm"></canvas></div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-money fa-3x mb-2" style="opacity:0.2;"></i><br/>No Commission Records Found</div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header"><h3 class="chart-title">Top Affiliates (Sales)</h3></div>
+                                <div t-if="state.charts.top_10?.active_points >= 3" class="chart-container"><canvas t-ref="chart_top_10"></canvas></div>
+                                <div t-elif="state.charts.top_10?.has_data and state.charts.top_10?.active_points &lt; 3" style="display:flex; flex-direction:column; justify-content:center; gap: 16px; padding: 20px;">
+                                    <div t-foreach="state.tables.top_affiliates.slice(0, 2)" t-as="aff" t-key="aff.id" style="display:flex; align-items:center; background:var(--bg-color); padding: 16px; border-radius: 8px;">
+                                        <div style="font-size:2rem; margin-right:16px;">
+                                            <t t-if="aff.rank == 1">🥇</t>
+                                            <t t-if="aff.rank == 2">🥈</t>
+                                        </div>
+                                        <div style="flex-grow:1;">
+                                            <div style="font-weight:bold; font-size:1.1rem;"><t t-esc="aff.name"/></div>
+                                            <div style="font-size:0.85rem; color:var(--text-muted);">Code: <t t-esc="aff.code"/></div>
+                                        </div>
+                                        <div style="font-weight:bold; color:var(--primary);"><t t-esc="aff.wallet"/></div>
+                                    </div>
+                                </div>
+                                <div t-else="" class="text-center text-muted p-5"><i class="fa fa-trophy fa-3x mb-2" style="opacity:0.2;"></i><br/>No Affiliate Rankings</div>
+                            </div>
+                        </div>
+
+                        <div class="charts-grid" style="grid-template-columns: 2fr 1fr; margin-top: 32px; gap: 24px;">
+                            <!-- Transactions -->
+                            <div class="table-container">
+                                <div class="table-header-bar" style="display:flex; justify-content:space-between; align-items:center;">
+                                    <h3 class="table-title">Recent Transactions</h3>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-2" t-on-click="exportCsv">CSV Export</button>
+                                        <button class="btn btn-sm btn-outline" t-on-click="prevPage" t-att-disabled="state.page == 1">&lt;</button>
+                                        <span class="mx-2">Page <t t-esc="state.page"/></span>
+                                        <button class="btn btn-sm btn-outline" t-on-click="nextPage">&gt;</button>
+                                    </div>
+                                </div>
+                                <div style="padding: 20px; overflow-x: auto;">
+                                    <table class="table dashboard-table">
+                                        <thead><tr><th>Date</th><th>Affiliate</th><th>Customer</th><th>Order</th><th>Sales</th><th>Comm.</th><th>Status</th></tr></thead>
+                                        <tbody>
+                                            <tr t-if="!state.tables.txns.length"><td colspan="7" class="text-center text-muted">No transactions found.</td></tr>
+                                            <tr t-foreach="state.tables.txns" t-as="t" t-key="t.id">
+                                                <td><t t-esc="t.date"/></td>
+                                                <td><t t-esc="t.affiliate"/></td>
+                                                <td><t t-esc="t.customer"/></td>
+                                                <td><t t-esc="t.order"/></td>
+                                                <td><t t-esc="t.sales_amount"/></td>
+                                                <td><t t-esc="t.commission"/></td>
+                                                <td><span t-attf-class="badge rounded-pill #{t.status == 'Active' ? 'text-bg-success' : (t.status == 'Draft' ? 'text-bg-warning' : 'text-bg-secondary')}"><t t-esc="t.status"/></span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Activities -->
+                            <div class="table-container">
+                                <div class="table-header-bar"><h3 class="table-title">Recent Activity</h3></div>
+                                <div style="padding: 20px;">
+                                    <div t-if="!state.tables.activities.length" class="text-muted">No activity.</div>
+                                    <div t-foreach="state.tables.activities" t-as="act" t-key="act.id" style="margin-bottom:12px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                                        <div style="font-size:0.85rem; color:var(--text-muted);"><t t-esc="act.date_str"/></div>
+                                        <div style="font-weight:500; color:var(--text-main);"><t t-esc="act.msg"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+            </div>
+        </div>
+    </t>
+</templates>

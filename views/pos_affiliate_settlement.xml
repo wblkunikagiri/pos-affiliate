@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_pos_affiliate_settlement_search" model="ir.ui.view">
+        <field name="name">pos.affiliate.settlement.search</field>
+        <field name="model">pos.affiliate.settlement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="settlement_id"/>
+                <field name="affiliate_id"/>
+                <field name="state"/>
+
+                <filter name="draft"
+                        string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+
+                <filter name="pending"
+                        string="Pending"
+                        domain="[('state', '=', 'pending')]"/>
+
+                <filter name="active"
+                        string="Active"
+                        domain="[('state', '=', 'active')]"/>
+
+                <filter name="approved"
+                        string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+
+                <filter name="rejected"
+                        string="Rejected"
+                        domain="[('state', '=', 'rejected')]"/>
+
+                <separator/>
+
+                <filter name="priority_affiliates"
+                        string="Priority"
+                        domain="[('is_priority_affiliate', '=', True)]"/>
+
+                <group>
+                    <filter name="group_by_priority" string="Priority" context="{'group_by': 'is_priority_affiliate'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_pos_affiliate_settlement_list" model="ir.ui.view">
+        <field name="name">pos.affiliate.settlement.list</field>
+        <field name="model">pos.affiliate.settlement</field>
+        <field name="arch" type="xml">
+            <list class="wbl_premium_list" decoration-warning="is_priority_affiliate">
+                <field name="settlement_id"/>
+                <field name="affiliate_id"/>
+                <field name="is_priority_affiliate" string="Priority" widget="boolean_toggle" readonly="1"/>
+                <field name="priority_settle_days" string="Settle Days" optional="show"/>
+                <field name="priority_account_manager_id" string="Account Manager" optional="show"/>
+                <field name="wallet_id"/>
+                <field name="currency_id"/>
+                <field name="amount" widget="monetary"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-info="state == 'active'" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_pos_affiliate_settlement_form" model="ir.ui.view">
+        <field name="name">pos.affiliate.settlement.form</field>
+        <field name="model">pos.affiliate.settlement</field>
+        <field name="arch" type="xml">
+            <form string="Settlement" class="wbl_premium_form">
+                <header class="wbl_premium_header">
+
+                    <button name="action_set_pending"
+                            type="object"
+                            string="Mark as Pending"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_set_active"
+                            type="object"
+                            string="Mark as Active"
+                            class="btn-primary"
+                            invisible="state != 'pending'"/>
+
+                    <button name="action_set_approved"
+                            type="object"
+                            string="Approve"
+                            class="btn-success"
+                            invisible="state != 'active'"/>
+
+                    <button name="action_set_rejected"
+                            type="object"
+                            string="Reject"
+                            class="btn-danger"
+                            invisible="state != 'active'"/>
+
+                    <button name="action_set_draft"
+                            type="object"
+                            string="Set to Draft"
+                            class="btn-warning"
+                            invisible="state != 'rejected'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,pending,active,approved,rejected"/>
+
+                </header>
+
+                <sheet class="wbl_premium_sheet">
+
+                    <div class="oe_button_box" name="button_box">
+
+                        <button name="action_create_vendor_bill"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+
+                            <field name="vendor_bill_count"
+                                   widget="statinfo"
+                                   string="Vendor Bill"/>
+
+                        </button>
+
+                    </div>
+                    
+                    <widget name="web_ribbon" title="Approved" bg_color="bg-success" invisible="state != 'approved'"/>
+
+                    <!-- Top Profile Dashboard -->
+                    <div class="wbl-profile-dashboard">
+                        <div class="wbl-profile-left">
+                            <div class="wbl-profile-titles">
+                                <h1><field name="settlement_id" placeholder="Settlement Reference"/></h1>
+                                <div class="wbl-profile-subtitle mt-2">
+                                    <span class="wbl-badge-type">Settlement Record</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini KPIs in Header -->
+                        <div class="wbl-profile-kpis">
+                            <div class="wbl-kpi-box">
+                                <div class="wbl-kpi-val text-primary"><field name="amount" readonly="1" widget="monetary"/></div>
+                                <div class="wbl-kpi-label">Amount</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="wbl-form-grid">
+                        
+                        <div class="wbl-col">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-info-circle"/> Details</h3>
+                                <group>
+                                    <field name="affiliate_id"/>
+                                    <field name="wallet_id"/>
+                                </group>
+                            </div>
+                        </div>
+                        
+                        <div class="wbl-col">
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-money"/> Financials</h3>
+                                <group>
+                                    <field name="currency_id"/>
+                                    <field name="amount"/>
+                                </group>
+                            </div>
+                            
+                            <div class="wbl-card">
+                                <h3 class="wbl-card-title"><i class="fa fa-pencil"/> Remarks</h3>
+                                <field name="remark" nolabel="1" placeholder="Add any notes or remarks here..."/>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_affiliate_settlement" model="ir.actions.act_window">
+        <field name="name">Settlement</field>
+        <field name="res_model">pos.affiliate.settlement</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pos_affiliate_settlement_search"/>
+    </record>
+
+</odoo>

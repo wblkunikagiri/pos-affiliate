@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_affiliate_partner,pos.affiliate.partner,model_pos_affiliate_partner,,1,1,1,1
+access_pos_affiliate_plan,pos.affiliate.plan,model_pos_affiliate_plan,,1,1,1,1
+access_pos_affiliate_commission,pos.affiliate.commission,model_pos_affiliate_commission,,1,1,1,1
+access_pos_affiliate_tag,pos.affiliate.tag,model_pos_affiliate_tag,,1,1,1,1
+access_pos_affiliate_rule,pos.affiliate.rule,model_pos_affiliate_rule,,1,1,1,1
+access_affiliate_label_wizard,access.affiliate.label.wizard,model_affiliate_label_wizard,,1,1,1,1
+access_pos_affiliate_wallet,pos.affiliate.wallet,model_pos_affiliate_wallet,,1,1,1,1
+access_affiliate_user,pos affiliate user,model_pos_affiliate_partner,wbl_pos_affiliate.group_pos_affiliate_user,1,0,0,0
+access_affiliate_manager,pos affiliate manager,model_pos_affiliate_partner,wbl_pos_affiliate.group_pos_affiliate_manager,1,1,1,0
+access_affiliate_admin,pos affiliate admin,model_pos_affiliate_partner,wbl_pos_affiliate.group_pos_affiliate_administrator,1,1,1,1
+access_pos_affiliate_commission_slab,pos.affiliate.commission.slab,model_pos_affiliate_commission_slab,,1,1,1,1
+access_pos_affiliate_settlement,pos.affiliate.settlement,model_pos_affiliate_settlement,base.group_user,1,1,1,1
+access_pos_affiliate_wallet_transaction,pos.affiliate.wallet.transaction,model_pos_affiliate_wallet_transaction,wbl_pos_affiliate.group_pos_affiliate_manager,1,1,1,1
+access_affiliate_badge,affiliate.badge,model_affiliate_badge,wbl_pos_affiliate.group_pos_affiliate_administrator,1,1,1,1

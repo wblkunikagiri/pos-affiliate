@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<odoo>
+    <data>
+
+        <!-- ================= list View ================= -->
+
+        <record id="view_pos_affiliate_rule_list" model="ir.ui.view">
+            <field name="name">pos.affiliate.rule.list</field>
+            <field name="model">pos.affiliate.rule</field>
+            <field name="arch" type="xml">
+                <list class="wbl_premium_list">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="plan_id" optional="show"/>
+                    <field name="affiliate_type" widget="badge"/>
+                    <field name="affiliate_level" optional="show"/>
+                    <field name="is_active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================= Search View ================= -->
+
+        <record id="view_pos_affiliate_rule_search" model="ir.ui.view">
+            <field name="name">pos.affiliate.rule.search</field>
+            <field name="model">pos.affiliate.rule</field>
+            <field name="arch" type="xml">
+                <search>
+
+                    <field name="name"/>
+                    <field name="plan_id"/>
+                    <field name="affiliate_type"/>
+                    <field name="affiliate_level"/>
+
+                    <separator/>
+
+                    <filter name="active"
+                            string="Active"
+                            domain="[('is_active','=',True)]"/>
+
+                    <separator/>
+
+                    <filter name="employee"
+                            string="Employee"
+                            domain="[('affiliate_type','=','employee')]"/>
+
+                    <filter name="dealer"
+                            string="Dealer"
+                            domain="[('affiliate_type','=','dealer')]"/>
+
+                    <filter name="customer"
+                            string="Customer"
+                            domain="[('affiliate_type','=','customer')]"/>
+
+                </search>
+            </field>
+        </record>
+
+        <!-- ================= Form View ================= -->
+
+        <record id="view_pos_affiliate_rule_form" model="ir.ui.view">
+            <field name="name">pos.affiliate.rule.form</field>
+            <field name="model">pos.affiliate.rule</field>
+            <field name="arch" type="xml">
+
+                <form string="Affiliate Rule" class="wbl_premium_form">
+                    <sheet class="wbl_premium_sheet">
+                        <div class="wbl-profile-dashboard">
+                            <div class="wbl-profile-left">
+                                <div class="wbl-profile-titles">
+                                    <h1><field name="name" placeholder="Rule Name..."/></h1>
+                                    <div class="wbl-profile-subtitle mt-2">
+                                        <span class="wbl-badge-type"><field name="affiliate_type"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wbl-form-grid">
+                            <div class="wbl-col">
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-sliders"/> Rule Configuration</h3>
+                                    <group>
+                                        <field name="plan_id"/>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                        <field name="sequence"/>
+                                        <field name="is_active" widget="boolean_toggle"/>
+                                    </group>
+                                </div>
+                            </div>
+
+                            <div class="wbl-col">
+                                <div class="wbl-card">
+                                    <h3 class="wbl-card-title"><i class="fa fa-filter"/> Affiliate Requirements</h3>
+                                    <group>
+                                        <field name="affiliate_level" options="{'no_create_edit': False}"/>
+                                        <field name="minimum_target"/>
+                                        <field name="minimum_wallet_balance"/>
+                                        <field name="experience_months"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+
+                        <notebook class="wbl_premium_notebook">
+                            <page string="Customers" icon="fa-users">
+                                <group>
+                                    <field name="customer_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="customer_tag_ids" widget="many2many_tags"/>
+                                    <field name="customer_country_ids" widget="many2many_tags"/>
+                                    <field name="new_customer_only" widget="boolean_toggle"/>
+                                </group>
+                            </page>
+                            <page string="Products" icon="fa-cube">
+                                <group>
+                                    <field name="product_ids" widget="many2many_tags"/>
+                                    <field name="category_ids" widget="many2many_tags"/>
+                                    <field name="attribute_ids" widget="many2many_tags"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+                                </group>
+                            </page>
+                            <page string="Description" icon="fa-align-left">
+                                <field name="description" placeholder="Write description here.." nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <!-- ================= Action ================= -->
+
+        <record id="action_affiliate_rule" model="ir.actions.act_window">
+            <field name="name">Affiliate Rules</field>
+            <field name="res_model">pos.affiliate.rule</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_pos_affiliate_rule_search"/>
+        </record>
+
+
+
+    </data>
+</odoo>

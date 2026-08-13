@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+
+    <templates xml:space="preserve">
+         <t t-name="wbl_pos_affiliate.ControlButtons"
+            t-inherit="point_of_sale.ControlButtons"
+            t-inherit-mode="extension">
+
+        <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
+            <button t-att-class="buttonClass"
+                    t-on-click="() => this.onClickSettlement()">
+                <i class="fa fa-money me-1" role="img" aria-label="Settlement" title="Settlement"/>
+                Settlement
+            </button>
+        </xpath>
+
+    </t>
+    </templates>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+
+    <templates id="template" xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.AffiliateWalletPopup">
+        <Dialog
+                title="'My Wallet'"
+                size="'md'">
+            <div class="p-3">
+
+                <div t-if="state.loading" class="text-center p-3">
+                    Loading wallet...
+                </div>
+
+                <t t-else="">
+
+                    <!-- Affiliate -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            Affiliate
+                        </label>
+                        <input
+                                class="form-control"
+                                readonly="readonly"
+                                t-att-value="state.name"/>
+                    </div>
+
+                    <!-- Referral Code -->
+                    <div class="mb-3" t-if="state.referral_code">
+                        <label class="form-label fw-bold">
+                            Referral Code
+                        </label>
+                        <input
+                                class="form-control"
+                                readonly="readonly"
+                                t-att-value="state.referral_code"/>
+                    </div>
+
+                    <!-- Wallet Balance -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            Wallet Balance
+                        </label>
+
+                        <input
+                                class="form-control fw-bold"
+                                readonly="readonly"
+                                t-att-value="state.wallet_balance"/>
+                    </div>
+
+                </t>
+
+            </div>
+
+            <t t-set-slot="footer">
+
+                <button
+                        class="btn btn-secondary"
+                        t-on-click="close">
+                    Close
+                </button>
+
+            </t>
+
+        </Dialog>
+    </t>
+
+</templates>

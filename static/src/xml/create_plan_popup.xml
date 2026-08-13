@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.CreatePlanPopup">
+        <Dialog
+            title="''"
+            contentClass="'create-affiliate-popup-dialog p-0'"
+            header="false">
+
+            <div class="create-affiliate-popup d-flex flex-column" style="min-width: 480px; max-height: 80vh;">
+
+                <!-- Header -->
+                <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                    <div class="fw-semibold">Create Plan</div>
+                    <button class="btn-close" t-on-click="cancel" aria-label="Close"/>
+                </div>
+
+                <!-- Form body -->
+                <div class="flex-grow-1 overflow-auto p-3">
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="e.g. Gold Partner Plan"
+                            t-model="state.name"/>
+                    </div>
+
+                    <!-- Code -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Code</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="e.g. GOLD-10"
+                            t-model="state.code"/>
+                    </div>
+
+                    <!-- Commission Type -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Commission Type</label>
+                        <select class="form-select" t-model="state.commission_type" t-on-change="onCommissionTypeChange">
+                            <t t-foreach="commissionTypeOptions" t-as="opt" t-key="opt.value">
+                                <option t-att-value="opt.value" t-esc="opt.label"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Percentage -->
+                    <t t-if="state.commission_type === 'percentage' || state.commission_type === 'hybrid'">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Percentage</label>
+                            <div class="input-group">
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
+                                    placeholder="0.00"
+                                    t-model.number="state.percentage"/>
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Fixed Amount -->
+                    <t t-if="state.commission_type === 'fixed' || state.commission_type === 'hybrid'">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Fixed Amount</label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                placeholder="0.00"
+                                t-model.number="state.fixed_amount"/>
+                        </div>
+                    </t>
+
+                    <!-- Slab Normal Fields -->
+                    <t t-if="state.commission_type === 'slab'">
+                        <div class="mb-3 d-flex" style="gap: 12px;">
+                            <div class="flex-grow-1">
+                                <label class="form-label fw-semibold">From Amount</label>
+                                <input type="number" step="0.01" class="form-control" placeholder="0.00" t-model.number="state.slab_from_amount"/>
+                            </div>
+                            <div class="flex-grow-1">
+                                <label class="form-label fw-semibold">To Amount</label>
+                                <input type="number" step="0.01" class="form-control" placeholder="0.00" t-model.number="state.slab_to_amount"/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Commission Type (Slab)</label>
+                            <select class="form-select" t-model="state.slab_commission_type">
+                                <option value="percentage">Percentage</option>
+                                <option value="fixed">Fixed Amount</option>
+                            </select>
+                        </div>
+                        <t t-if="state.slab_commission_type === 'percentage'">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Percentage (Slab)</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.01" class="form-control" placeholder="0.00" t-model.number="state.slab_percentage"/>
+                                    <span class="input-group-text">%</span>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-if="state.slab_commission_type === 'fixed'">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Fixed Amount (Slab)</label>
+                                <input type="number" step="0.01" class="form-control" placeholder="0.00" t-model.number="state.slab_fixed_amount"/>
+                            </div>
+                        </t>
+                    </t>
+
+                    <!-- Min / Max Commission -->
+                    <t t-if="state.commission_type !== 'slab'">
+                        <div class="mb-3 d-flex" style="gap: 12px;">
+                            <div class="flex-grow-1">
+                                <label class="form-label fw-semibold">Min Amount</label>
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
+                                    placeholder="0.00"
+                                    t-model.number="state.min_commission"/>
+                            </div>
+                            <div class="flex-grow-1">
+                                <label class="form-label fw-semibold">Max Amount</label>
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
+                                    placeholder="0.00"
+                                    t-model.number="state.max_commission"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Configuration -->
+                    <div class="mb-2 form-check">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="plan_approval_required"
+                            t-model="state.approval_required"/>
+                        <label class="form-check-label" for="plan_approval_required">Approval Required</label>
+                    </div>
+
+                    <div class="mb-1 form-check">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="plan_auto_wallet_credit"
+                            t-model="state.auto_wallet_credit"/>
+                        <label class="form-check-label" for="plan_auto_wallet_credit">Auto Wallet Credit</label>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="cancel">Cancel</button>
+                <button
+                    class="btn btn-primary"
+                    t-att-disabled="state.saving"
+                    t-on-click="() => this.createPlan()">
+                    <t t-if="state.saving">Creating...</t>
+                    <t t-else="">Create</t>
+                </button>
+            </t>
+
+        </Dialog>
+    </t>
+
+</templates>

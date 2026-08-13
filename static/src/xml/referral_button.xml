@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--# Author      : Weblytic Labs Pvt. Ltd. (<https://store.weblyticlabs.com/>)-->
+<!--# Copyright(c): 2023-Present Weblytic Labs Pvt. Ltd.-->
+<templates xml:space="preserve">
+
+    <t t-name="wbl_pos_affiliate.ControlButtons"
+       t-inherit="point_of_sale.ControlButtons"
+       t-inherit-mode="extension">
+
+        <xpath expr="//button[.//i[contains(@class,'ellipsis')]]" position="before">
+
+            <button t-if="!props.showRemainingButtons"
+                    t-att-class="buttonClass"
+                    t-on-click="() => this.onClickReferral()">
+                <i class="fa fa-users me-1" role="img" aria-label="Referral" title="Referral"/>
+                <t t-esc="this.referralButtonLabel"/>
+            </button>
+
+        </xpath>
+
+    </t>
+
+</templates>
